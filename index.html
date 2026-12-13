@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearPaycheck — Free Paycheck & Debt-Free Calculator + Budget Kit</title>
+  <meta name="description" content="Calculate your paycheck-by-paycheck 50/30/20 split and exact debt-free date in 30 seconds. Download the matching Excel, Google Sheets, and 10-page printable PDF binder." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">CP</span>
+        <span class="brand-name">ClearPaycheck</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#calculator">Free Calculator</a>
+        <a href="#whats-inside">What Is Inside</a>
+        <a href="#faq">FAQ</a>
+        <a href="#buy" class="btn btn-sm btn-primary">Get the Kit — $17</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Paycheck Budget &amp; Debt System</p>
+          <h1>Assign every dollar before payday, without paying monthly for a budgeting app</h1>
+          <p class="hero-sub">
+            Run your numbers in the free paycheck and debt-free calculator below, then keep everything organized all year with a 6-tab Excel / Google Sheets workbook and 10-page printable binder.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary">Use Free Calculator</a>
+            <a href="#whats-inside" class="btn btn-secondary">Preview the $17 Kit</a>
+          </div>
+          <p class="micro-note">One-time download. Works in Microsoft Excel, free Google Sheets, and any PDF printer.</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="preview-stack">
+            <img src="assets/binder-page-4.png" alt="ClearPaycheck printable paycheck-by-paycheck budget worksheet preview" class="preview-card preview-back" />
+            <img src="assets/binder-page-1.png" alt="ClearPaycheck budget and debt binder cover preview" class="preview-card preview-front" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Interactive Calculator (Pinterest Pin Magnet) -->
+    <section id="calculator" class="calc-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Free Interactive Tool</p>
+          <h2>Paycheck Split &amp; Debt-Free Date Calculator</h2>
+          <p>Enter your take-home pay and balances below. Nothing leaves your browser and no signup is needed.</p>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-grid">
+            <!-- Inputs -->
+            <div class="calc-inputs">
+              <h3>1. Your Paycheck Details</h3>
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Currency</span>
+                  <select id="currency">
+                    <option value="$" selected>USD ($)</option>
+                    <option value="£">GBP (£)</option>
+                    <option value="€">EUR (€)</option>
+                    <option value="₹">INR (₹)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Pay Frequency</span>
+                  <select id="frequency">
+                    <option value="26" selected>Biweekly (26 paychecks/yr)</option>
+                    <option value="24">Twice Monthly (24/yr)</option>
+                    <option value="12">Monthly (12/yr)</option>
+                    <option value="52">Weekly (52/yr)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Net Take-Home Paycheck</span>
+                  <input type="number" id="paycheck" value="2100" min="0" step="50" />
+                </label>
+                <label class="field">
+                  <span>Budget Split Preset</span>
+                  <select id="splitPreset">
+                    <option value="50-30-20" selected>50% Needs / 30% Wants / 20% Save</option>
+                    <option value="60-20-20">60% Needs / 20% Wants / 20% Save</option>
+                    <option value="50-20-30">50% Needs / 20% Wants / 30% Debt Focus</option>
+                  </select>
+                </label>
+              </div>
+
+              <hr class="divider" />
+
+              <h3>2. Optional Debt Payoff Check</h3>
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Total Debt Balance</span>
+                  <input type="number" id="debtBalance" value="4500" min="0" step="100" />
+                </label>
+                <label class="field">
+                  <span>Average APR (%)</span>
+                  <input type="number" id="debtApr" value="18.5" min="0" max="60" step="0.5" />
+                </label>
+              </div>
+
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Current Monthly Payment</span>
+                  <input type="number" id="debtPayment" value="220" min="0" step="10" />
+                </label>
+                <label class="field">
+                  <span>Extra Monthly Snowball (+$)</span>
+                  <input type="number" id="extraSnowball" value="150" min="0" step="25" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Live Outputs -->
+            <div class="calc-results">
+              <div class="result-block">
+                <div class="result-header">
+                  <h3>Your Paycheck Allocation</h3>
+                  <span class="badge" id="monthlyIncomeTag">Est. $4,550 / mo</span>
+                </div>
+
+                <div class="split-bar" aria-label="Paycheck allocation bar">
+                  <div class="seg seg-needs" id="barNeeds" style="width: 50%"></div>
+                  <div class="seg seg-wants" id="barWants" style="width: 30%"></div>
+                  <div class="seg seg-save" id="barSave" style="width: 20%"></div>
+                </div>
+
+                <div class="split-cards">
+                  <div class="split-item">
+                    <span class="dot dot-needs"></span>
+                    <div>
+                      <small>Needs (<span id="pctNeeds">50</span>%)</small>
+                      <strong id="outNeeds">$1,050</strong>
+                      <span class="sub-val" id="outNeedsMo">$2,275 / mo</span>
+                    </div>
+                  </div>
+                  <div class="split-item">
+                    <span class="dot dot-wants"></span>
+                    <div>
+                      <small>Wants (<span id="pctWants">30</span>%)</small>
+                      <strong id="outWants">$630</strong>
+                      <span class="sub-val" id="outWantsMo">$1,365 / mo</span>
+                    </div>
+                  </div>
+                  <div class="split-item">
+                    <span class="dot dot-save"></span>
+                    <div>
+                      <small>Savings &amp; Debt (<span id="pctSave">20</span>%)</small>
+                      <strong id="outSave">$420</strong>
+                      <span class="sub-val" id="outSaveMo">$910 / mo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-block debt-box">
+                <h3>Your Debt-Free Timeline</h3>
+                <div id="debtWarning" class="warn-box hidden"></div>
+                <div class="debt-stats" id="debtStatsGrid">
+                  <div>
+                    <small>Current Payoff Date</small>
+                    <strong id="baseDate">-</strong>
+                    <span class="sub-val" id="baseMonths">-</span>
+                  </div>
+                  <div class="highlight-stat">
+                    <small>With Extra Snowball</small>
+                    <strong id="snowDate">-</strong>
+                    <span class="sub-val" id="snowMonths">-</span>
+                  </div>
+                  <div>
+                    <small>Time &amp; Interest Saved</small>
+                    <strong id="savedTime">-</strong>
+                    <span class="sub-val" id="savedInterest">-</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-cta">
+                <p>Want to save these numbers into a reusable sheet and printable binder?</p>
+                <div class="result-actions">
+                  <a href="https://littleartistpress.gumroad.com/l/clearpaycheck" class="btn btn-primary" data-checkout-link>Get the Full Kit — $17</a>
+                  <button type="button" class="btn btn-secondary" id="printPlanBtn">Print My Numbers</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Inside -->
+    <section id="whats-inside" class="inside-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Complete Bundle</p>
+          <h2>What You Get in the ClearPaycheck Kit</h2>
+          <p>Built for Microsoft Excel, free Google Sheets, and US Letter printers or tablet PDF apps.</p>
+        </div>
+
+        <div class="two-col-features">
+          <div class="feature-card">
+            <h3>Part 1: 6-Tab Automated Spreadsheet (.xlsx)</h3>
+            <p class="feature-lead">Type only into white cells. Totals, 50/30/20 targets, charts, and payoff months update automatically.</p>
+            <ul class="clean-list">
+              <li><strong>Start Here:</strong> Set your planning month and custom 50/30/20 percentages once.</li>
+              <li><strong>Overview Dashboard:</strong> Live KPIs, category bar chart, and spending split doughnut chart.</li>
+              <li><strong>Paycheck Planner:</strong> Assign up to 4 paychecks per month until unassigned cash hits $0.00.</li>
+              <li><strong>Expense Log:</strong> 300-row transaction ledger with dropdown categories and payment methods.</li>
+              <li><strong>Debt Snowball:</strong> Tracks 10 debts, % paid off, and estimated months left per balance.</li>
+              <li><strong>Savings &amp; Sinking Funds:</strong> Emergency fund, irregular bill buckets, and a $1,000 envelope tracker.</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <h3>Part 2: 10-Page Printable PDF Binder (US Letter)</h3>
+            <p class="feature-lead">Calming sage-and-cream pages formatted for home printers, binders, or GoodNotes on a tablet.</p>
+            <ul class="clean-list">
+              <li>Minimalist cover page and 50/30/20 quick-start blueprint</li>
+              <li>Undated 5×7 monthly bill calendar grid and auto-pay checklist</li>
+              <li>Two-column paycheck worksheet (Paycheck #1 and Paycheck #2 per page)</li>
+              <li>Weekly expense tracker with Needs / Wants / Savings tags</li>
+              <li>Debt snowball worksheet with 10% shade-in progress bars</li>
+              <li>Sinking funds thermometers, $1,000 challenge tiles, 31-day no-spend grid, and monthly review</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="assets/binder-page-4.png" alt="Paycheck-by-Paycheck Worksheet page" loading="lazy" />
+            <figcaption>Paycheck-by-Paycheck Sheet</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/binder-page-6.png" alt="Debt Snowball Payoff Sheet page" loading="lazy" />
+            <figcaption>Debt Snowball Progress Sheet</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/binder-page-7.png" alt="Sinking Funds Tracker page" loading="lazy" />
+            <figcaption>Sinking Funds Thermometers</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/binder-page-8.png" alt="1000 Dollar Savings Challenge page" loading="lazy" />
+            <figcaption>$1,000 Savings Challenge Grid</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing / Buy -->
+    <section id="buy" class="buy-section">
+      <div class="container">
+        <div class="buy-box">
+          <div class="buy-copy">
+            <p class="eyebrow">Instant Digital Download</p>
+            <h2>ClearPaycheck Budget &amp; Debt Kit</h2>
+            <p>Pay once, duplicate the file every month, and keep your finances private on your own computer or Google Drive.</p>
+            <ul class="buy-checks">
+              <li>6-tab Excel &amp; Google Sheets workbook (.xlsx)</li>
+              <li>10-page US Letter printable &amp; tablet PDF binder</li>
+              <li>Quick-start setup guide for Excel and Google Sheets</li>
+            </ul>
+          </div>
+          <div class="buy-price-card">
+            <span class="price-tag">$17</span>
+            <span class="price-once">One-time payment</span>
+            <a href="https://littleartistpress.gumroad.com/l/clearpaycheck" class="btn btn-primary btn-block" data-checkout-link>Download the Complete Kit</a>
+            <p class="checkout-note">Instant ZIP download after checkout. Personal use license.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-grid">
+          <details open>
+            <summary>Do I need Microsoft Excel to use the spreadsheet?</summary>
+            <p>You can open the file directly in Microsoft Excel or upload it to free Google Drive and open it in Google Sheets. All formulas and dropdowns are built with standard functions supported by both.</p>
+          </details>
+          <details>
+            <summary>Can I change the currency symbol from USD ($)?</summary>
+            <p>Yes. Select the currency cells in Excel or Google Sheets and pick your local currency format (such as £, €, ₹, or CAD) in two clicks. All calculations stay intact.</p>
+          </details>
+          <details>
+            <summary>Can I reuse the workbook and PDF pages every month?</summary>
+            <p>Yes. Keep a clean backup copy of the downloaded ZIP, duplicate the workbook each month, and print fresh copies of the undated monthly calendar, paycheck sheet, and expense log whenever you need them.</p>
+          </details>
+          <details>
+            <summary>What happens when I click Download the Complete Kit?</summary>
+            <p>Checkout is handled securely on Gumroad, which delivers ClearPaycheck-Budget-And-Debt-Kit.zip straight to your browser and email after payment.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>ClearPaycheck Budget &amp; Debt Kit. Educational planning templates, not personalized financial or tax advice.</p>
+      <a href="#calculator">Back to Calculator</a>
+    </div>
+  </footer>
+
+  <script src="https://gumroad.com/js/gumroad.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
