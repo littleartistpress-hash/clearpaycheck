@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeLaunch — Free First-Home Cash-to-Close &amp; True Monthly Cost Calculator</title>
+  <meta name="description" content="Calculate your down payment, closing costs, move-in buffer, and true monthly housing cost (including taxes, insurance, and maintenance) in 30 seconds." />
+  <meta name="p:domain_verify" content="5a903d804ce79faaa351937305f6fdbd" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    :root {
+      --forest: #243647;
+      --sage-dark: #9b5036;
+      --sage-med: #456178;
+      --sage-soft: #e7edf2;
+      --cream: #faf8f4;
+    }
+    .seg-needs { background: #243647; }
+    .seg-wants { background: #9b5036; }
+    .seg-save { background: #456178; }
+    .dot-needs { background: #243647; }
+    .dot-wants { background: #9b5036; }
+    .dot-save { background: #456178; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">HL</span>
+        <span class="brand-name">HomeLaunch</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#calculator">Home Calculator</a>
+        <a href="#whats-inside">What Is Inside</a>
+        <a href="../">Paycheck Kit</a>
+        <a href="#buy" class="btn btn-sm btn-primary">Get Home Kit — $19</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">First-Home Buyer &amp; Renovation Kit</p>
+          <h1>Know the real cash needed to close and afford your first home</h1>
+          <p class="hero-sub">
+            Online mortgage estimates leave out closing fees, inspections, moving, and maintenance reserves. Check your true cash-to-close and monthly cost below, then plan every step with our 4-tab spreadsheet and 10-page binder.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary">Run Home Cost Calculator</a>
+            <a href="#whats-inside" class="btn btn-secondary">Preview the $19 Kit</a>
+          </div>
+          <p class="micro-note">Works in Microsoft Excel, free Google Sheets, and US Letter printers.</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="preview-stack">
+            <img src="assets/home-page-3.png" alt="HomeLaunch house hunting walkthrough scorecard preview" class="preview-card preview-back" />
+            <img src="assets/home-page-1.png" alt="HomeLaunch first-home buyer and renovation binder cover" class="preview-card preview-front" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Free Interactive Tool</p>
+          <h2>Cash-to-Close &amp; True Monthly Housing Calculator</h2>
+          <p>Runs locally in your browser with zero signup required.</p>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <h3>1. Target Home &amp; Savings</h3>
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Currency</span>
+                  <select id="currency">
+                    <option value="$" selected>USD ($)</option>
+                    <option value="£">GBP (£)</option>
+                    <option value="€">EUR (€)</option>
+                    <option value="₹">INR (₹)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Target Home Price</span>
+                  <input type="number" id="homePrice" value="350000" min="0" step="5000" />
+                </label>
+              </div>
+
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Down Payment (%)</span>
+                  <input type="number" id="downPct" value="10" min="0" max="100" step="1" />
+                </label>
+                <label class="field">
+                  <span>Closing Costs (%)</span>
+                  <input type="number" id="closingPct" value="3.5" min="0" max="10" step="0.5" />
+                </label>
+              </div>
+
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Already Saved ($)</span>
+                  <input type="number" id="savedNow" value="28000" min="0" step="1000" />
+                </label>
+                <label class="field">
+                  <span>Monthly Home Savings</span>
+                  <input type="number" id="monthlySave" value="1450" min="0" step="50" />
+                </label>
+              </div>
+
+              <hr class="divider" />
+
+              <h3>2. Mortgage &amp; Monthly Reality</h3>
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Interest Rate (APR %)</span>
+                  <input type="number" id="ratePct" value="6.5" min="0" max="20" step="0.1" />
+                </label>
+                <label class="field">
+                  <span>Monthly Take-Home Pay</span>
+                  <input type="number" id="netPay" value="7200" min="0" step="100" />
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-results">
+              <div class="result-block">
+                <div class="result-header">
+                  <h3>Total Cash Needed Before Moving In</h3>
+                  <span class="badge" id="monthsReadyTag">19.3 months away</span>
+                </div>
+
+                <div class="split-bar">
+                  <div class="seg seg-needs" id="barDown" style="width: 67%"></div>
+                  <div class="seg seg-wants" id="barClose" style="width: 24%"></div>
+                  <div class="seg seg-save" id="barSetup" style="width: 9%"></div>
+                </div>
+
+                <div class="split-cards">
+                  <div class="split-item">
+                    <span class="dot dot-needs"></span>
+                    <div>
+                      <small>Down Payment</small>
+                      <strong id="outDown">$35,000</strong>
+                      <span class="sub-val" id="outLoan">Loan: $315,000</span>
+                    </div>
+                  </div>
+                  <div class="split-item">
+                    <span class="dot dot-wants"></span>
+                    <div>
+                      <small>Closing + Setup</small>
+                      <strong id="outClosing">$16,950</strong>
+                      <span class="sub-val">Fees + locks/move</span>
+                    </div>
+                  </div>
+                  <div class="split-item">
+                    <span class="dot dot-save"></span>
+                    <div>
+                      <small>Total Cash Goal</small>
+                      <strong id="outTotalCash">$51,950</strong>
+                      <span class="sub-val" id="outGap">$23,950 left to save</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-block debt-box">
+                <h3>True Monthly Housing Estimate (30-Yr)</h3>
+                <div class="debt-stats">
+                  <div>
+                    <small>Mortgage P&amp;I</small>
+                    <strong id="outPI">$1,991</strong>
+                    <span class="sub-val">Principal + Interest</span>
+                  </div>
+                  <div>
+                    <small>Tax, Ins. &amp; 1% Upkeep</small>
+                    <strong id="outExtras">$779</strong>
+                    <span class="sub-val">Hidden owner costs</span>
+                  </div>
+                  <div class="highlight-stat">
+                    <small>True Monthly All-In</small>
+                    <strong id="outAllIn">$2,770</strong>
+                    <span class="sub-val" id="outPayPct">38% of net pay</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-cta">
+                <p>Want the full 4-tab Excel/Google Sheets tracker and 10-page printable homebuyer &amp; renovation binder?</p>
+                <div class="result-actions">
+                  <a href="#buy" class="btn btn-primary" data-checkout-link>Get HomeLaunch Kit — $19</a>
+                  <button type="button" class="btn btn-secondary" id="printPlanBtn">Print My Numbers</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="whats-inside" class="inside-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Complete Homebuyer System</p>
+          <h2>What Is Inside HomeLaunch</h2>
+          <p>Built to take you from saving your down payment through inspection, closing week, and your first 90 days.</p>
+        </div>
+
+        <div class="two-col-features">
+          <div class="feature-card">
+            <h3>Part 1: 4-Tab Home &amp; Renovation Sheet (.xlsx)</h3>
+            <p class="feature-lead">Compatible with Microsoft Excel and free Google Sheets.</p>
+            <ul class="clean-list">
+              <li><strong>Down Payment &amp; Closing:</strong> Tracks down payment, closing costs, moving buffer, and months left.</li>
+              <li><strong>Monthly Affordability:</strong> Calculates P&amp;I, property tax, insurance, HOA, utilities, and 1% upkeep.</li>
+              <li><strong>Renovation &amp; Rooms:</strong> 13 room/repair lines with Estimated vs. Actual bar chart and variance.</li>
+              <li><strong>Move-In &amp; Vendors:</strong> Inspections, utility transfers, and contractor schedules.</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <h3>Part 2: 10-Page Printable US Letter PDF Binder</h3>
+            <p class="feature-lead">Clean slate-and-terracotta pages ready to take on house tours and contractor visits.</p>
+            <ul class="clean-list">
+              <li>Cash-to-Close Savings Blueprint &amp; 20-step progress bar</li>
+              <li>3-Home Walkthrough Scorecard &amp; Inspection Negotiation Log</li>
+              <li>Closing Week &amp; Utility Transfer Checklist</li>
+              <li>True Monthly Cost Sheet &amp; Room-by-Room Renovation Budget</li>
+              <li>3-Bid Contractor Quote Comparison, Moving Box Log &amp; Emergency Shutoffs Page</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="assets/home-page-3.png" alt="House hunting walkthrough scorecard" loading="lazy" />
+            <figcaption>Walkthrough Scorecard</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/home-page-5.png" alt="Closing week and utility transfer checklist" loading="lazy" />
+            <figcaption>Closing &amp; Utilities</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/home-page-7.png" alt="Room by room renovation budget" loading="lazy" />
+            <figcaption>Renovation Budget</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/home-page-8.png" alt="3 bid contractor quote comparison sheet" loading="lazy" />
+            <figcaption>Contractor Quote Sheet</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="buy" class="buy-section">
+      <div class="container">
+        <div class="buy-box">
+          <div class="buy-copy">
+            <p class="eyebrow">Instant Digital Download</p>
+            <h2>HomeLaunch First-Home &amp; Renovation Kit</h2>
+            <p>Plan closing costs, compare properties objectively, and keep room upgrades on budget without spreadsheet guesswork.</p>
+            <ul class="buy-checks">
+              <li>4-tab Excel &amp; Google Sheets homebuyer workbook (.xlsx)</li>
+              <li>10-page US Letter printable homebuyer &amp; renovation PDF binder</li>
+              <li>Quick-Start setup guide for Excel, Google Sheets, and printing</li>
+            </ul>
+          </div>
+          <div class="buy-price-card">
+            <span class="price-tag">$19</span>
+            <span class="price-once">One-time payment</span>
+            <a href="https://littleartistpress.gumroad.com/l/homelaunch" class="btn btn-primary btn-block" data-checkout-link>Download HomeLaunch Kit</a>
+            <p class="checkout-note">Instant ZIP download. Also see <a href="../">ClearPaycheck ($17)</a> and <a href="../adhd/">DopamineBudget ADHD ($15)</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>HomeLaunch by Little Artist Press. Educational planning templates, not personalized mortgage, tax, or legal advice.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../">Paycheck Kit</a>
+        <a href="../adhd/">ADHD Money Kit</a>
+        <a href="../adhd-home/">ADHD Home Reset</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="setupModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">Connect HomeLaunch Gumroad Link</h3>
+      <p>Upload <code>dist/HomeLaunch-FirstHome-Kit.zip</code> to Gumroad and paste its live link into <code>HOME_CHECKOUT_URL</code> at line 1 of <code>site/home/home.js</code>.</p>
+      <button type="button" class="btn btn-primary" id="closeModalBtn">Got It</button>
+    </div>
+  </div>
+
+  <script src="https://gumroad.com/js/gumroad.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
