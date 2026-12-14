@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DopamineHome — Free 10-Minute ADHD Room Reset Timer &amp; Meal Saver</title>
+  <meta name="description" content="Use the free 10-minute ADHD Chaos Rescue timer and calculate how much low-energy meal planning saves per year, plus get the hyperlinked 10-page binder and 3-tab sheet." />
+  <meta name="p:domain_verify" content="5a903d804ce79faaa351937305f6fdbd" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    :root {
+      --forest: #234f46;
+      --sage-dark: #b85d3b;
+      --sage-med: #4d7f73;
+      --sage-soft: #e4efea;
+      --cream: #fbf8f3;
+    }
+    .timer-display {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 12px;
+    }
+    .step-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .step-check input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">DH</span>
+        <span class="brand-name">DopamineHome</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#calculator">10-Min Rescue</a>
+        <a href="#whats-inside">What Is Inside</a>
+        <a href="../adhd/">ADHD Budget Kit</a>
+        <a href="#buy" class="btn btn-sm btn-primary">Get Home Reset — $15</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">ADHD Home, Meals &amp; Chore System</p>
+          <h1>Reset any room in 10 minutes without cleaning perfectionism</h1>
+          <p class="hero-sub">
+            Pick one room below, hit start on the 10-minute Chaos Rescue timer, and follow 5 simple checkboxes—then save money on tired nights with our hyperlinked 10-page PDF binder and 3-tab spreadsheet.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary">Try Free 10-Min Rescue</a>
+            <a href="#whats-inside" class="btn btn-secondary">Preview the $15 Kit</a>
+          </div>
+          <p class="micro-note">Includes 108 clickable PDF tabs for GoodNotes/tablets, US Letter print pages, and Google Sheets/Excel.</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="preview-stack">
+            <img src="assets/adhd-home-page-3.png" alt="DopamineHome 5-minute chaos rescue room reset checklist" class="preview-card preview-back" />
+            <img src="assets/adhd-home-page-1.png" alt="DopamineHome hyperlinked ADHD cleaning and meal binder cover" class="preview-card preview-front" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Free Interactive Rescue &amp; Meal Tool</p>
+          <h2>10-Minute Room Rescue + Takeout Saver</h2>
+          <p>Do just what you can before the timer hits 0:00, and see what low-energy meals save per year.</p>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <h3>1. Interactive 10-Min Chaos Rescue</h3>
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Pick One Room</span>
+                  <select id="roomPick">
+                    <option value="Bedroom">Bedroom</option>
+                    <option value="Kitchen">Kitchen</option>
+                    <option value="Living Room">Living Room</option>
+                    <option value="Desk / Office">Desk / Office</option>
+                  </select>
+                </label>
+                <div class="field">
+                  <span>Countdown Timer</span>
+                  <div class="timer-display" id="timerReadout">10:00</div>
+                </div>
+              </div>
+              <div class="result-actions" style="margin-bottom: 18px;">
+                <button type="button" class="btn btn-primary" id="startTimerBtn">Start 10-Min Timer</button>
+                <button type="button" class="btn btn-secondary" id="resetTimerBtn">Reset</button>
+              </div>
+
+              <div id="rescueChecklist">
+                <label class="step-check"><input type="checkbox" class="rescue-box" /><span>1. Grab a bag and toss obvious trash only</span></label>
+                <label class="step-check"><input type="checkbox" class="rescue-box" /><span>2. Carry dirty dishes &amp; cups to sink</span></label>
+                <label class="step-check"><input type="checkbox" class="rescue-box" /><span>3. Drop dirty clothes into hamper</span></label>
+                <label class="step-check"><input type="checkbox" class="rescue-box" /><span>4. Put away items with an obvious home</span></label>
+                <label class="step-check"><input type="checkbox" class="rescue-box" /><span>5. Put strays in 1 Doom Bin + wipe 1 surface</span></label>
+              </div>
+              <p class="micro-note" id="rescueStatus">0 of 5 steps done — stop proudly when timer finishes.</p>
+            </div>
+
+            <div class="calc-results">
+              <div class="result-block">
+                <h3>2. Tired-Night Delivery Savings Check</h3>
+                <div class="field-row two-col">
+                  <label class="field">
+                    <span>Tired Deliveries / Week</span>
+                    <input type="number" id="deliveriesWk" value="2" min="0" step="1" />
+                  </label>
+                  <label class="field">
+                    <span>Avg Delivery Order ($)</span>
+                    <input type="number" id="orderCost" value="28" min="0" step="2" />
+                  </label>
+                </div>
+                <div class="debt-stats" style="margin-top: 10px;">
+                  <div>
+                    <small>10-Min Meal Cost</small>
+                    <strong id="outMealCost">$8</strong>
+                    <span class="sub-val">Per swapped night</span>
+                  </div>
+                  <div>
+                    <small>Saved Per Month</small>
+                    <strong id="outSavedMo">$173</strong>
+                    <span class="sub-val">From zero-prep meals</span>
+                  </div>
+                  <div class="highlight-stat">
+                    <small>Saved Per Year</small>
+                    <strong id="outSavedYr">$2,080</strong>
+                    <span class="sub-val">Without strict recipes</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-cta">
+                <p>Want the hyperlinked 10-page ADHD Home &amp; Meal binder + 3-tab automated grocery &amp; chore workbook?</p>
+                <div class="result-actions">
+                  <a href="#buy" class="btn btn-primary" data-checkout-link>Get DopamineHome — $15</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="whats-inside" class="inside-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Executive-Function Friendly</p>
+          <h2>What Is Inside DopamineHome</h2>
+          <p>Built for real low-energy days, laundry mountains, and tired evenings when deciding what to eat feels impossible.</p>
+        </div>
+
+        <div class="two-col-features">
+          <div class="feature-card">
+            <h3>Part 1: Hyperlinked 10-Page PDF Binder</h3>
+            <p class="feature-lead">Tap the top tabs on GoodNotes/iPad or print on US Letter paper.</p>
+            <ul class="clean-list">
+              <li><strong>3 Gentle Home Rules</strong> &amp; Chore Dopamine Menu</li>
+              <li><strong>5-Minute Chaos Rescue</strong> &amp; <strong>Energy-Level Chore Menu</strong> (Zero / Low / Medium / Boost)</li>
+              <li><strong>4-Zone Quick Check</strong> (Kitchen, Bathroom, Bedroom, Desk — 4 boxes each)</li>
+              <li><strong>No-Brain-Power Meal Matrix</strong> &amp; <strong>Circle-and-Go Grocery Staples</strong></li>
+              <li><strong>Daily Meds/Water Strip</strong>, <strong>Laundry &amp; Doom Pile Breaker</strong>, and <strong>15-Min Weekly Reset</strong></li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <h3>Part 2: 3-Tab Automated Spreadsheet (.xlsx)</h3>
+            <p class="feature-lead">Works in Microsoft Excel and free Google Sheets.</p>
+            <ul class="clean-list">
+              <li><strong>15-Min Reset:</strong> Filter tasks by energy level and see live completion % &amp; minutes.</li>
+              <li><strong>No-Brain Meals:</strong> 10 pre-loaded zero/low-energy 4-ingredient meals.</li>
+              <li><strong>Auto-Grocery List:</strong> Mark items <code>Buy</code> to see estimated grocery cost before shopping.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="assets/adhd-home-page-3.png" alt="5-minute chaos rescue page" loading="lazy" />
+            <figcaption>5-Min Chaos Rescue</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/adhd-home-page-6.png" alt="No brain power meal matrix page" loading="lazy" />
+            <figcaption>No-Brain Meals</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/adhd-home-page-8.png" alt="Gentle daily care meds and water strip" loading="lazy" />
+            <figcaption>Daily Care &amp; Meds</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/adhd-home-page-9.png" alt="Laundry mountain and doom pile breaker" loading="lazy" />
+            <figcaption>Doom Pile Breaker</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="buy" class="buy-section">
+      <div class="container">
+        <div class="buy-box">
+          <div class="buy-copy">
+            <p class="eyebrow">Instant Digital Download</p>
+            <h2>DopamineHome ADHD Home &amp; Meal Kit</h2>
+            <p>Keep your home livable in 10 minutes a day and cut tired-night takeout bills with zero guilt.</p>
+            <ul class="buy-checks">
+              <li>10-page hyperlinked GoodNotes/tablet &amp; printable PDF binder</li>
+              <li>3-tab automated Google Sheets &amp; Excel chore/meal/grocery workbook</li>
+              <li>Quick-Start guide included</li>
+            </ul>
+          </div>
+          <div class="buy-price-card">
+            <span class="price-tag">$15</span>
+            <span class="price-once">One-time payment</span>
+            <a href="https://littleartistpress.gumroad.com/l/dopaminehome" class="btn btn-primary btn-block" data-checkout-link>Download DopamineHome</a>
+            <p class="checkout-note">Pair with <a href="../adhd/">DopamineBudget ADHD Money Kit ($15)</a> or <a href="../home/">HomeLaunch ($19)</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>DopamineHome by Little Artist Press. Educational home organization templates, not medical advice.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../">Paycheck Kit</a>
+        <a href="../adhd/">ADHD Money Kit</a>
+        <a href="../home/">First-Home Kit</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="setupModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">Connect DopamineHome Gumroad Link</h3>
+      <p>Upload <code>dist/DopamineHome-ADHD-Home-Kit.zip</code> to Gumroad and paste its live link into <code>ADHD_HOME_CHECKOUT_URL</code> at line 1 of <code>site/adhd-home/adhd-home.js</code>.</p>
+      <button type="button" class="btn btn-primary" id="closeModalBtn">Got It</button>
+    </div>
+  </div>
+
+  <script src="https://gumroad.com/js/gumroad.js"></script>
+  <script src="adhd-home.js"></script>
+</body>
+</html>
