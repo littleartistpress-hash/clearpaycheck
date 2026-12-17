@@ -2,7 +2,7 @@
  * Paste your free site code below to stream events to an external dashboard (zero cookies required for GoatCounter / Umami):
  */
 const ANALYTICS_CONFIG = {
-  goatcounterSite: "", // e.g. "littleartistpress" -> loads https://littleartistpress.goatcounter.com/count
+  goatcounterSite: "trng", // Active: https://trng.goatcounter.com/count
   umamiWebsiteId: "", // e.g. "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
   umamiScriptUrl: "https://cloud.umami.is/script.js",
   ga4MeasurementId: "", // optional "G-XXXXXXXXXX"
@@ -18,15 +18,31 @@ const ANALYTICS_CONFIG = {
   const STORAGE_KEY = "lap_funnel_v1";
   const MAX_LOCAL_EVENTS = 60;
   let calcEngagedThisView = false;
+  const goatQueue = [];
+
+  function sendToGoatCounter(item) {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count(item);
+      return true;
+    }
+    return false;
+  }
+
+  function flushGoatQueue() {
+    while (goatQueue.length > 0 && sendToGoatCounter(goatQueue[0])) {
+      goatQueue.shift();
+    }
+  }
 
   function loadProviderScript() {
     if (dntEnabled) return;
 
     if (ANALYTICS_CONFIG.goatcounterSite && !document.querySelector("script[data-goatcounter]")) {
       const s = document.createElement("script");
-      s.async = true;
-      s.src = "https://gc.zgo.at/count.js";
       s.dataset.goatcounter = `https://${ANALYTICS_CONFIG.goatcounterSite}.goatcounter.com/count`;
+      s.async = true;
+      s.addEventListener("load", flushGoatQueue);
+      s.src = "https://gc.zgo.at/count.js";
       document.head.appendChild(s);
     }
 
@@ -113,13 +129,16 @@ const ANALYTICS_CONFIG = {
     const payload = { kit: kitId, ...props };
     saveLocalEvent(eventName, payload);
 
-    if (window.goatcounter && typeof window.goatcounter.count === "function") {
-      const label = payload.placement || payload.preset || payload.tab || payload.part || "";
-      window.goatcounter.count({
+    if (ANALYTICS_CONFIG.goatcounterSite && eventName !== "page_viewed") {
+      const label = payload.placement || payload.preset || payload.tab || payload.part || payload.room || "";
+      const gcItem = {
         path: `event/${kitId}/${eventName}${label ? "/" + safeSlug(label) : ""}`,
         title: `${eventName} (${kitId})`,
         event: true,
-      });
+      };
+      if (!sendToGoatCounter(gcItem)) {
+        goatQueue.push(gcItem);
+      }
     }
 
     if (window.umami && typeof window.umami.track === "function") {
