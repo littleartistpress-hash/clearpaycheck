@@ -1616,7 +1616,7 @@ details p {
   }
 
   .topbar-inner {
-    gap: 6px;
+    gap: 5px;
     padding: 9px 0;
   }
 
@@ -1626,15 +1626,16 @@ details p {
   }
 
   .brand-mark {
-    width: 26px;
-    height: 26px;
-    font-size: 0.68rem;
-    border-radius: 7px;
+    width: 24px;
+    height: 24px;
+    font-size: 0.64rem;
+    border-radius: 6px;
     flex-shrink: 0;
   }
 
   .brand-name {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
+    letter-spacing: -0.03em;
     white-space: nowrap;
   }
 
@@ -1644,23 +1645,23 @@ details p {
   }
 
   .nav-links .btn-sm {
-    padding: 6px 7px;
-    font-size: 0.68rem;
+    padding: 5px 6px;
+    font-size: 0.65rem;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .origin-menu-btn {
-    height: 30px;
-    padding: 0 7px;
-    font-size: 0.68rem;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 0.65rem;
     white-space: nowrap;
-    gap: 3px;
+    gap: 2px;
   }
 
   .search-expand {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 
   .search-trigger {
