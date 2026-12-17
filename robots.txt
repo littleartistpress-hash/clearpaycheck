@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://littleartistpress-hash.github.io/clearpaycheck/sitemap.xml
