@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClearPaycheck — Free Paycheck & Debt-Free Calculator + Budget Kit</title>
+  <title>ClearPaycheck — Free Paycheck &amp; Debt-Free Calculator + Budget Kit</title>
   <meta name="description" content="Calculate your paycheck-by-paycheck 50/30/20 split and exact debt-free date in 30 seconds. Download the matching Excel, Google Sheets, and 10-page printable PDF binder." />
   <meta name="p:domain_verify" content="5a903d804ce79faaa351937305f6fdbd" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-kit-id="classic" data-base-path="">
+  <div class="topbar-scroll-progress" aria-hidden="true"><div class="topbar-scroll-fill"></div></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
@@ -16,10 +18,53 @@
         <span class="brand-name">ClearPaycheck</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#calculator">Free Calculator</a>
+        <a href="#calculator">Calculator</a>
         <a href="#whats-inside">What Is Inside</a>
         <a href="#faq">FAQ</a>
-        <a href="#buy" class="btn btn-sm btn-primary">Get the Kit — $17</a>
+
+        <div class="search-expand">
+          <button type="button" class="search-trigger" aria-label="Search kits and tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Search</span>
+            <kbd class="search-kbd">/</kbd>
+          </button>
+          <input type="search" class="search-input" placeholder="Search kits, tabs, FAQ..." aria-label="Search kits and sections" />
+          <div class="search-results" role="listbox" aria-label="Search results"></div>
+        </div>
+
+        <div class="origin-menu-wrap">
+          <button type="button" class="origin-menu-btn" aria-expanded="false" aria-haspopup="true">
+            <span>All 4 Kits</span>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="origin-popover">
+            <div class="origin-popover-list">
+              <div class="origin-hover-bg"></div>
+              <a class="origin-item" data-kit="classic" href="#top">
+                <span><strong>ClearPaycheck Classic</strong><small>6-Tab Paycheck &amp; Debt Kit</small></span>
+                <span class="origin-tag">$17</span>
+              </a>
+              <a class="origin-item" data-kit="adhd" href="adhd/">
+                <span><strong>DopamineBudget ADHD</strong><small>Safe-to-Spend &amp; 108 PDF Links</small></span>
+                <span class="origin-tag">$15</span>
+              </a>
+              <a class="origin-item" data-kit="home" href="home/">
+                <span><strong>HomeLaunch Kit</strong><small>Closing Cash &amp; Reno Tracker</small></span>
+                <span class="origin-tag">$19</span>
+              </a>
+              <a class="origin-item" data-kit="adhd-home" href="adhd-home/">
+                <span><strong>DopamineHome Kit</strong><small>10-Min Rescue &amp; Meal Matrix</small></span>
+                <span class="origin-tag">$15</span>
+              </a>
+              <a class="origin-item" data-kit="bundle" href="https://littleartistpress.gumroad.com/l/budget-bundle">
+                <span><strong>Complete Budget Bundle</strong><small>Classic + ADHD Kits (Save $8)</small></span>
+                <span class="origin-tag">$24</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#buy" class="btn btn-sm btn-primary"><span class="btn-label">Get Kit — $17</span></a>
       </nav>
     </div>
   </header>
@@ -28,20 +73,32 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy" data-reveal>
           <p class="eyebrow">Paycheck Budget &amp; Debt System</p>
           <h1>Assign every dollar before payday, without paying monthly for a budgeting app</h1>
           <p class="hero-sub">
             Run your numbers in the free paycheck and debt-free calculator below, then keep everything organized all year with a 6-tab Excel / Google Sheets workbook and 10-page printable binder.
           </p>
           <div class="hero-actions">
-            <a href="#calculator" class="btn btn-primary">Use Free Calculator</a>
-            <a href="#whats-inside" class="btn btn-secondary">Preview the $17 Kit</a>
+            <a href="#calculator" class="btn btn-primary"><span class="btn-label">Use Free Calculator</span></a>
+            <a href="#whats-inside" class="btn btn-secondary"><span class="btn-label">Preview the $17 Kit</span></a>
+            <button type="button" class="liquid-heart-btn" data-liquid-heart aria-pressed="false">
+              <span class="heart-burst-layer" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="heart-label">Save Kit</span>
+            </button>
           </div>
           <p class="micro-note">One-time download. Works in Microsoft Excel, free Google Sheets, and any PDF printer.</p>
+
+          <div class="trust-strip">
+            <div class="trust-stat"><strong>6 Tabs</strong><span>Automated .xlsx</span></div>
+            <div class="trust-stat"><strong>10 Pages</strong><span>US Letter PDF</span></div>
+            <div class="trust-stat"><strong>$0 / mo</strong><span>No app renewals</span></div>
+            <div class="trust-stat"><strong>100%</strong><span>Local privacy</span></div>
+          </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal data-delay="90" data-velocity-tilt>
           <div class="preview-stack">
             <img src="assets/binder-page-4.png" alt="ClearPaycheck printable paycheck-by-paycheck budget worksheet preview" class="preview-card preview-back" />
             <img src="assets/binder-page-1.png" alt="ClearPaycheck budget and debt binder cover preview" class="preview-card preview-front" />
@@ -50,16 +107,29 @@
       </div>
     </section>
 
-    <!-- Free Interactive Calculator (Pinterest Pin Magnet) -->
+    <!-- Free Interactive Calculator -->
     <section id="calculator" class="calc-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Free Interactive Tool</p>
           <h2>Paycheck Split &amp; Debt-Free Date Calculator</h2>
-          <p>Enter your take-home pay and balances below. Nothing leaves your browser and no signup is needed.</p>
+          <p>Enter your take-home pay and balances below, or test a quick scenario preset.</p>
         </div>
 
-        <div class="calc-card">
+        <div class="calc-card" data-reveal data-delay="60">
+          <div class="glide-bar-wrap">
+            <div class="glide-tabs" data-glide-group="presets" role="tablist" aria-label="Paycheck scenario presets">
+              <div class="glide-pill-indicator" aria-hidden="true"></div>
+              <button type="button" class="glide-tab is-active" data-preset='{"paycheck":"2100","splitPreset":"50-30-20","debtBalance":"4500","debtPayment":"220","extraSnowball":"150"}'>Biweekly Default</button>
+              <button type="button" class="glide-tab" data-preset='{"paycheck":"2500","splitPreset":"50-20-30","debtBalance":"6800","debtPayment":"260","extraSnowball":"350"}'>Debt Sprint</button>
+              <button type="button" class="glide-tab" data-preset='{"paycheck":"1450","splitPreset":"60-20-20","debtBalance":"1800","debtPayment":"120","extraSnowball":"75"}'>Starter Entry</button>
+            </div>
+            <button type="button" class="hold-confirm-btn" data-hold-reset title="Press and hold to restore original inputs">
+              <span class="hold-confirm-fill" aria-hidden="true"></span>
+              <span>Hold 1s to Reset Defaults</span>
+            </button>
+          </div>
+
           <div class="calc-grid">
             <!-- Inputs -->
             <div class="calc-inputs">
@@ -193,8 +263,9 @@
               <div class="result-cta">
                 <p>Want to save these numbers into a reusable sheet and printable binder?</p>
                 <div class="result-actions">
-                  <a href="https://littleartistpress.gumroad.com/l/clearpaycheck" class="btn btn-primary" data-checkout-link>Get the Full Kit — $17</a>
-                  <button type="button" class="btn btn-secondary" id="printPlanBtn">Print My Numbers</button>
+                  <a href="https://littleartistpress.gumroad.com/l/clearpaycheck" class="btn btn-primary" data-checkout-link><span class="btn-label">Get the Full Kit — $17</span></a>
+                  <button type="button" class="btn btn-secondary btn-progress" data-progress-btn><span class="btn-progress-fill" aria-hidden="true"></span><span class="btn-label">Copy My Summary</span></button>
+                  <button type="button" class="btn btn-secondary" id="printPlanBtn"><span class="btn-label">Print Numbers</span></button>
                 </div>
               </div>
             </div>
@@ -206,14 +277,23 @@
     <!-- What's Inside -->
     <section id="whats-inside" class="inside-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Complete Bundle</p>
           <h2>What You Get in the ClearPaycheck Kit</h2>
-          <p>Built for Microsoft Excel, free Google Sheets, and US Letter printers or tablet PDF apps.</p>
+          <p>Built for Microsoft Excel, free Google Sheets, and US Letter printers or tablet PDF apps. Click any page below to zoom.</p>
+        </div>
+
+        <div class="inside-controls" data-reveal>
+          <div class="glide-tabs" data-glide-group="inside" role="tablist" aria-label="Filter included kit parts">
+            <div class="glide-pill-indicator" aria-hidden="true"></div>
+            <button type="button" class="glide-tab is-active" data-filter="all">Everything Inside (2 Parts)</button>
+            <button type="button" class="glide-tab" data-filter="sheet">Spreadsheet (.xlsx)</button>
+            <button type="button" class="glide-tab" data-filter="pdf">10-Page PDF Binder</button>
+          </div>
         </div>
 
         <div class="two-col-features">
-          <div class="feature-card">
+          <div class="feature-card" data-reveal data-inside-part="sheet" data-velocity-tilt>
             <h3>Part 1: 6-Tab Automated Spreadsheet (.xlsx)</h3>
             <p class="feature-lead">Type only into white cells. Totals, 50/30/20 targets, charts, and payoff months update automatically.</p>
             <ul class="clean-list">
@@ -226,7 +306,7 @@
             </ul>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-reveal data-delay="80" data-inside-part="pdf" data-velocity-tilt>
             <h3>Part 2: 10-Page Printable PDF Binder (US Letter)</h3>
             <p class="feature-lead">Calming sage-and-cream pages formatted for home printers, binders, or GoodNotes on a tablet.</p>
             <ul class="clean-list">
@@ -241,20 +321,20 @@
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-item">
-            <img src="assets/binder-page-4.png" alt="Paycheck-by-Paycheck Worksheet page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="0" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/binder-page-4.png" alt="Paycheck-by-Paycheck Worksheet page" loading="lazy" /></div>
             <figcaption>Paycheck-by-Paycheck Sheet</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/binder-page-6.png" alt="Debt Snowball Payoff Sheet page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="60" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/binder-page-6.png" alt="Debt Snowball Payoff Sheet page" loading="lazy" /></div>
             <figcaption>Debt Snowball Progress Sheet</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/binder-page-7.png" alt="Sinking Funds Tracker page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="120" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/binder-page-7.png" alt="Sinking Funds Tracker page" loading="lazy" /></div>
             <figcaption>Sinking Funds Thermometers</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/binder-page-8.png" alt="1000 Dollar Savings Challenge page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="180" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/binder-page-8.png" alt="1000 Dollar Savings Challenge page" loading="lazy" /></div>
             <figcaption>$1,000 Savings Challenge Grid</figcaption>
           </figure>
         </div>
@@ -264,7 +344,7 @@
     <!-- Pricing / Buy -->
     <section id="buy" class="buy-section">
       <div class="container">
-        <div class="buy-box">
+        <div class="buy-box" data-reveal>
           <div class="buy-copy">
             <p class="eyebrow">Instant Digital Download</p>
             <h2>ClearPaycheck Budget &amp; Debt Kit</h2>
@@ -274,11 +354,16 @@
               <li>10-page US Letter printable &amp; tablet PDF binder</li>
               <li>Quick-start setup guide for Excel and Google Sheets</li>
             </ul>
+            <button type="button" class="squash-toggle" data-squash-toggle aria-pressed="false">
+              <span class="squash-track"><span class="squash-thumb"></span></span>
+              <span>Compare vs. ~$109/yr budget subscriptions</span>
+            </button>
           </div>
-          <div class="buy-price-card">
+          <div class="buy-price-card" data-velocity-tilt>
             <span class="price-tag">$17</span>
             <span class="price-once">One-time payment</span>
-            <a href="https://littleartistpress.gumroad.com/l/clearpaycheck" class="btn btn-primary btn-block" data-checkout-link>Download the Complete Kit</a>
+            <div class="price-compare-note hidden" data-compare-note>Pay $17 once instead of recurring annual app fees.</div>
+            <a href="https://littleartistpress.gumroad.com/l/clearpaycheck" class="btn btn-primary btn-block" data-checkout-link><span class="btn-label">Download the Complete Kit</span></a>
             <p class="checkout-note">Instant ZIP download after checkout. Prefer a low-friction ADHD edition or want both? See the <a href="adhd/">ADHD Kit ($15)</a> or <a href="https://littleartistpress.gumroad.com/l/budget-bundle">$24 Both-Kits Bundle (Save $8)</a>.</p>
           </div>
         </div>
@@ -288,23 +373,23 @@
     <!-- FAQ -->
     <section id="faq" class="faq-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2>Frequently Asked Questions</h2>
         </div>
         <div class="faq-grid">
-          <details open>
+          <details open data-reveal>
             <summary>Do I need Microsoft Excel to use the spreadsheet?</summary>
             <p>You can open the file directly in Microsoft Excel or upload it to free Google Drive and open it in Google Sheets. All formulas and dropdowns are built with standard functions supported by both.</p>
           </details>
-          <details>
+          <details data-reveal data-delay="40">
             <summary>Can I change the currency symbol from USD ($)?</summary>
             <p>Yes. Select the currency cells in Excel or Google Sheets and pick your local currency format (such as £, €, ₹, or CAD) in two clicks. All calculations stay intact.</p>
           </details>
-          <details>
+          <details data-reveal data-delay="80">
             <summary>Can I reuse the workbook and PDF pages every month?</summary>
             <p>Yes. Keep a clean backup copy of the downloaded ZIP, duplicate the workbook each month, and print fresh copies of the undated monthly calendar, paycheck sheet, and expense log whenever you need them.</p>
           </details>
-          <details>
+          <details data-reveal data-delay="120">
             <summary>What happens when I click Download the Complete Kit?</summary>
             <p>Checkout is handled securely on Gumroad, which delivers ClearPaycheck-Budget-And-Debt-Kit.zip straight to your browser and email after payment.</p>
           </details>
@@ -326,6 +411,7 @@
   </footer>
 
   <script src="https://gumroad.com/js/gumroad.js"></script>
+  <script src="motion.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
