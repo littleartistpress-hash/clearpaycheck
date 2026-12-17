@@ -1611,51 +1611,67 @@ details p {
 }
 
 @media (max-width: 600px) {
+  .topbar .container {
+    width: 95%;
+  }
+
   .topbar-inner {
-    gap: 8px;
+    gap: 6px;
     padding: 10px 0;
   }
 
   .brand {
-    gap: 7px;
-  }
-
-  .brand-mark {
-    width: 30px;
-    height: 30px;
-    font-size: 0.75rem;
-    border-radius: 8px;
-  }
-
-  .brand-name {
-    font-size: 0.92rem;
-  }
-
-  .nav-links {
     gap: 6px;
   }
 
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+    border-radius: 7px;
+  }
+
+  .brand-name {
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    gap: 5px;
+  }
+
   .nav-links .btn-sm {
-    padding: 7px 10px;
-    font-size: 0.76rem;
+    padding: 6px 9px;
+    font-size: 0.72rem;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .origin-menu-btn {
-    height: 34px;
-    padding: 0 9px;
-    font-size: 0.76rem;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.72rem;
     white-space: nowrap;
   }
 
   .search-expand {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .search-trigger {
+    padding: 0;
+    justify-content: center;
   }
 
   .search-expand.is-open {
-    width: 122px;
+    position: fixed;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    height: 40px;
+    z-index: 65;
   }
 
   .field-row.two-col,
@@ -1674,13 +1690,20 @@ details p {
     overflow-x: auto;
   }
 
-  .origin-popover,
-  .search-results {
+  .origin-popover {
     position: fixed;
-    top: 58px;
+    top: 56px;
     left: 12px;
     right: 12px;
     width: auto;
+  }
+
+  .search-expand.is-open .search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: 100%;
   }
 }
 
