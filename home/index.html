@@ -23,7 +23,9 @@
     .dot-save { background: #456178; }
   </style>
 </head>
-<body>
+<body data-kit-id="home" data-base-path="../">
+  <div class="topbar-scroll-progress" aria-hidden="true"><div class="topbar-scroll-fill"></div></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
@@ -33,8 +35,50 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#calculator">Home Calculator</a>
         <a href="#whats-inside">What Is Inside</a>
-        <a href="../">Paycheck Kit</a>
-        <a href="#buy" class="btn btn-sm btn-primary">Get Home Kit — $19</a>
+
+        <div class="search-expand">
+          <button type="button" class="search-trigger" aria-label="Search kits and tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Search</span>
+            <kbd class="search-kbd">/</kbd>
+          </button>
+          <input type="search" class="search-input" placeholder="Search kits, tabs, FAQ..." aria-label="Search kits and sections" />
+          <div class="search-results" role="listbox" aria-label="Search results"></div>
+        </div>
+
+        <div class="origin-menu-wrap">
+          <button type="button" class="origin-menu-btn" aria-expanded="false" aria-haspopup="true">
+            <span>All 4 Kits</span>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="origin-popover">
+            <div class="origin-popover-list">
+              <div class="origin-hover-bg"></div>
+              <a class="origin-item" data-kit="classic" href="../">
+                <span><strong>ClearPaycheck Classic</strong><small>6-Tab Paycheck &amp; Debt Kit</small></span>
+                <span class="origin-tag">$17</span>
+              </a>
+              <a class="origin-item" data-kit="adhd" href="../adhd/">
+                <span><strong>DopamineBudget ADHD</strong><small>Safe-to-Spend &amp; 108 PDF Links</small></span>
+                <span class="origin-tag">$15</span>
+              </a>
+              <a class="origin-item" data-kit="home" href="#top">
+                <span><strong>HomeLaunch Kit</strong><small>Closing Cash &amp; Reno Tracker</small></span>
+                <span class="origin-tag">$19</span>
+              </a>
+              <a class="origin-item" data-kit="adhd-home" href="../adhd-home/">
+                <span><strong>DopamineHome Kit</strong><small>10-Min Rescue &amp; Meal Matrix</small></span>
+                <span class="origin-tag">$15</span>
+              </a>
+              <a class="origin-item" data-kit="bundle" href="https://littleartistpress.gumroad.com/l/budget-bundle">
+                <span><strong>Complete Budget Bundle</strong><small>Classic + ADHD Kits (Save $8)</small></span>
+                <span class="origin-tag">$24</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#buy" class="btn btn-sm btn-primary"><span class="btn-label">Get Home Kit — $19</span></a>
       </nav>
     </div>
   </header>
@@ -42,20 +86,32 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy" data-reveal>
           <p class="eyebrow">First-Home Buyer &amp; Renovation Kit</p>
           <h1>Know the real cash needed to close and afford your first home</h1>
           <p class="hero-sub">
             Online mortgage estimates leave out closing fees, inspections, moving, and maintenance reserves. Check your true cash-to-close and monthly cost below, then plan every step with our 4-tab spreadsheet and 10-page binder.
           </p>
           <div class="hero-actions">
-            <a href="#calculator" class="btn btn-primary">Run Home Cost Calculator</a>
-            <a href="#whats-inside" class="btn btn-secondary">Preview the $19 Kit</a>
+            <a href="#calculator" class="btn btn-primary"><span class="btn-label">Run Home Cost Calculator</span></a>
+            <a href="#whats-inside" class="btn btn-secondary"><span class="btn-label">Preview the $19 Kit</span></a>
+            <button type="button" class="liquid-heart-btn" data-liquid-heart aria-pressed="false">
+              <span class="heart-burst-layer" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="heart-label">Save Kit</span>
+            </button>
           </div>
           <p class="micro-note">Works in Microsoft Excel, free Google Sheets, and US Letter printers.</p>
+
+          <div class="trust-strip">
+            <div class="trust-stat"><strong>4 Tabs</strong><span>Linked .xlsx model</span></div>
+            <div class="trust-stat"><strong>10 Pages</strong><span>Tour &amp; closing binder</span></div>
+            <div class="trust-stat"><strong>3 Bids</strong><span>Contractor compare</span></div>
+            <div class="trust-stat"><strong>1% Rule</strong><span>Hidden upkeep built in</span></div>
+          </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal data-delay="90" data-velocity-tilt>
           <div class="preview-stack">
             <img src="assets/home-page-3.png" alt="HomeLaunch house hunting walkthrough scorecard preview" class="preview-card preview-back" />
             <img src="assets/home-page-1.png" alt="HomeLaunch first-home buyer and renovation binder cover" class="preview-card preview-front" />
@@ -66,13 +122,26 @@
 
     <section id="calculator" class="calc-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Free Interactive Tool</p>
           <h2>Cash-to-Close &amp; True Monthly Housing Calculator</h2>
-          <p>Runs locally in your browser with zero signup required.</p>
+          <p>Runs locally in your browser with zero signup required, or try a buyer scenario below.</p>
         </div>
 
-        <div class="calc-card">
+        <div class="calc-card" data-reveal data-delay="60">
+          <div class="glide-bar-wrap">
+            <div class="glide-tabs" data-glide-group="presets" role="tablist" aria-label="Homebuyer scenario presets">
+              <div class="glide-pill-indicator" aria-hidden="true"></div>
+              <button type="button" class="glide-tab is-active" data-preset='{"homePrice":"350000","downPct":"10","closingPct":"3.5","savedNow":"28000","monthlySave":"1450","ratePct":"6.5","netPay":"7200"}'>Starter ($350K)</button>
+              <button type="button" class="glide-tab" data-preset='{"homePrice":"315000","downPct":"3.5","closingPct":"3.5","savedNow":"18500","monthlySave":"1100","ratePct":"6.4","netPay":"6400"}'>Low Down (3.5%)</button>
+              <button type="button" class="glide-tab" data-preset='{"homePrice":"460000","downPct":"20","closingPct":"3.0","savedNow":"88000","monthlySave":"2200","ratePct":"6.2","netPay":"9600"}'>20% Equity ($460K)</button>
+            </div>
+            <button type="button" class="hold-confirm-btn" data-hold-reset title="Press and hold to restore original inputs">
+              <span class="hold-confirm-fill" aria-hidden="true"></span>
+              <span>Hold 1s to Reset Defaults</span>
+            </button>
+          </div>
+
           <div class="calc-grid">
             <div class="calc-inputs">
               <h3>1. Target Home &amp; Savings</h3>
@@ -194,8 +263,9 @@
               <div class="result-cta">
                 <p>Want the full 4-tab Excel/Google Sheets tracker and 10-page printable homebuyer &amp; renovation binder?</p>
                 <div class="result-actions">
-                  <a href="#buy" class="btn btn-primary" data-checkout-link>Get HomeLaunch Kit — $19</a>
-                  <button type="button" class="btn btn-secondary" id="printPlanBtn">Print My Numbers</button>
+                  <a href="https://littleartistpress.gumroad.com/l/homelaunch" class="btn btn-primary" data-checkout-link><span class="btn-label">Get HomeLaunch Kit — $19</span></a>
+                  <button type="button" class="btn btn-secondary btn-progress" data-progress-btn><span class="btn-progress-fill" aria-hidden="true"></span><span class="btn-label">Copy My Summary</span></button>
+                  <button type="button" class="btn btn-secondary" id="printPlanBtn"><span class="btn-label">Print Numbers</span></button>
                 </div>
               </div>
             </div>
@@ -206,14 +276,23 @@
 
     <section id="whats-inside" class="inside-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Complete Homebuyer System</p>
           <h2>What Is Inside HomeLaunch</h2>
-          <p>Built to take you from saving your down payment through inspection, closing week, and your first 90 days.</p>
+          <p>Built to take you from saving your down payment through inspection, closing week, and your first 90 days. Click any preview page to zoom.</p>
+        </div>
+
+        <div class="inside-controls" data-reveal>
+          <div class="glide-tabs" data-glide-group="inside" role="tablist" aria-label="Filter included kit parts">
+            <div class="glide-pill-indicator" aria-hidden="true"></div>
+            <button type="button" class="glide-tab is-active" data-filter="all">Everything Inside (2 Parts)</button>
+            <button type="button" class="glide-tab" data-filter="sheet">4-Tab Sheet (.xlsx)</button>
+            <button type="button" class="glide-tab" data-filter="pdf">10-Page PDF Binder</button>
+          </div>
         </div>
 
         <div class="two-col-features">
-          <div class="feature-card">
+          <div class="feature-card" data-reveal data-inside-part="sheet" data-velocity-tilt>
             <h3>Part 1: 4-Tab Home &amp; Renovation Sheet (.xlsx)</h3>
             <p class="feature-lead">Compatible with Microsoft Excel and free Google Sheets.</p>
             <ul class="clean-list">
@@ -224,7 +303,7 @@
             </ul>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-reveal data-delay="80" data-inside-part="pdf" data-velocity-tilt>
             <h3>Part 2: 10-Page Printable US Letter PDF Binder</h3>
             <p class="feature-lead">Clean slate-and-terracotta pages ready to take on house tours and contractor visits.</p>
             <ul class="clean-list">
@@ -238,20 +317,20 @@
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-item">
-            <img src="assets/home-page-3.png" alt="House hunting walkthrough scorecard" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="0" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/home-page-3.png" alt="House hunting walkthrough scorecard" loading="lazy" /></div>
             <figcaption>Walkthrough Scorecard</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/home-page-5.png" alt="Closing week and utility transfer checklist" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="60" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/home-page-5.png" alt="Closing week and utility transfer checklist" loading="lazy" /></div>
             <figcaption>Closing &amp; Utilities</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/home-page-7.png" alt="Room by room renovation budget" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="120" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/home-page-7.png" alt="Room by room renovation budget" loading="lazy" /></div>
             <figcaption>Renovation Budget</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/home-page-8.png" alt="3 bid contractor quote comparison sheet" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="180" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/home-page-8.png" alt="3 bid contractor quote comparison sheet" loading="lazy" /></div>
             <figcaption>Contractor Quote Sheet</figcaption>
           </figure>
         </div>
@@ -260,7 +339,7 @@
 
     <section id="buy" class="buy-section">
       <div class="container">
-        <div class="buy-box">
+        <div class="buy-box" data-reveal>
           <div class="buy-copy">
             <p class="eyebrow">Instant Digital Download</p>
             <h2>HomeLaunch First-Home &amp; Renovation Kit</h2>
@@ -270,11 +349,16 @@
               <li>10-page US Letter printable homebuyer &amp; renovation PDF binder</li>
               <li>Quick-Start setup guide for Excel, Google Sheets, and printing</li>
             </ul>
+            <button type="button" class="squash-toggle" data-squash-toggle aria-pressed="false">
+              <span class="squash-track"><span class="squash-thumb"></span></span>
+              <span>Compare vs. recurring planning apps</span>
+            </button>
           </div>
-          <div class="buy-price-card">
+          <div class="buy-price-card" data-velocity-tilt>
             <span class="price-tag">$19</span>
             <span class="price-once">One-time payment</span>
-            <a href="https://littleartistpress.gumroad.com/l/homelaunch" class="btn btn-primary btn-block" data-checkout-link>Download HomeLaunch Kit</a>
+            <div class="price-compare-note hidden" data-compare-note>Save hundreds vs. rushed closing surprises or contractor overbids.</div>
+            <a href="https://littleartistpress.gumroad.com/l/homelaunch" class="btn btn-primary btn-block" data-checkout-link><span class="btn-label">Download HomeLaunch Kit</span></a>
             <p class="checkout-note">Instant ZIP download. Also see <a href="../">ClearPaycheck ($17)</a> and <a href="../adhd/">DopamineBudget ADHD ($15)</a>.</p>
           </div>
         </div>
@@ -302,6 +386,7 @@
   </div>
 
   <script src="https://gumroad.com/js/gumroad.js"></script>
+  <script src="../motion.js"></script>
   <script src="home.js"></script>
 </body>
 </html>
