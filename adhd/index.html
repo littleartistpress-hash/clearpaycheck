@@ -23,7 +23,9 @@
     .dot-save { background: #5d537b; }
   </style>
 </head>
-<body>
+<body data-kit-id="adhd" data-base-path="../">
+  <div class="topbar-scroll-progress" aria-hidden="true"><div class="topbar-scroll-fill"></div></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
@@ -31,11 +33,53 @@
         <span class="brand-name">DopamineBudget</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#calculator">Safe-to-Spend Tool</a>
+        <a href="#calculator">Safe-to-Spend</a>
         <a href="#whats-inside">What Is Inside</a>
         <a href="#faq">FAQ</a>
-        <a href="../">Classic Kit</a>
-        <a href="#buy" class="btn btn-sm btn-primary">Get ADHD Kit — $15</a>
+
+        <div class="search-expand">
+          <button type="button" class="search-trigger" aria-label="Search kits and tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Search</span>
+            <kbd class="search-kbd">/</kbd>
+          </button>
+          <input type="search" class="search-input" placeholder="Search kits, tabs, FAQ..." aria-label="Search kits and sections" />
+          <div class="search-results" role="listbox" aria-label="Search results"></div>
+        </div>
+
+        <div class="origin-menu-wrap">
+          <button type="button" class="origin-menu-btn" aria-expanded="false" aria-haspopup="true">
+            <span>All 4 Kits</span>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="origin-popover">
+            <div class="origin-popover-list">
+              <div class="origin-hover-bg"></div>
+              <a class="origin-item" data-kit="classic" href="../">
+                <span><strong>ClearPaycheck Classic</strong><small>6-Tab Paycheck &amp; Debt Kit</small></span>
+                <span class="origin-tag">$17</span>
+              </a>
+              <a class="origin-item" data-kit="adhd" href="#top">
+                <span><strong>DopamineBudget ADHD</strong><small>Safe-to-Spend &amp; 108 PDF Links</small></span>
+                <span class="origin-tag">$15</span>
+              </a>
+              <a class="origin-item" data-kit="home" href="../home/">
+                <span><strong>HomeLaunch Kit</strong><small>Closing Cash &amp; Reno Tracker</small></span>
+                <span class="origin-tag">$19</span>
+              </a>
+              <a class="origin-item" data-kit="adhd-home" href="../adhd-home/">
+                <span><strong>DopamineHome Kit</strong><small>10-Min Rescue &amp; Meal Matrix</small></span>
+                <span class="origin-tag">$15</span>
+              </a>
+              <a class="origin-item" data-kit="bundle" href="https://littleartistpress.gumroad.com/l/budget-bundle">
+                <span><strong>Complete Budget Bundle</strong><small>Classic + ADHD Kits (Save $8)</small></span>
+                <span class="origin-tag">$24</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#buy" class="btn btn-sm btn-primary"><span class="btn-label">Get ADHD Kit — $15</span></a>
       </nav>
     </div>
   </header>
@@ -43,20 +87,32 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy" data-reveal>
           <p class="eyebrow">Low-Friction ADHD Money System</p>
           <h1>Budget in 5 minutes on payday without tracking every receipt</h1>
           <p class="hero-sub">
             Traditional 15-category budgets cause decision fatigue. Enter 4 numbers below to see your exact weekly guilt-free Safe-to-Spend, then keep everything organized with a hyperlinked 10-page PDF binder and 4-tab spreadsheet.
           </p>
           <div class="hero-actions">
-            <a href="#calculator" class="btn btn-primary">Run Safe-to-Spend Calculator</a>
-            <a href="#whats-inside" class="btn btn-secondary">Preview the $15 Kit</a>
+            <a href="#calculator" class="btn btn-primary"><span class="btn-label">Run Safe-to-Spend Calculator</span></a>
+            <a href="#whats-inside" class="btn btn-secondary"><span class="btn-label">Preview the $15 Kit</span></a>
+            <button type="button" class="liquid-heart-btn" data-liquid-heart aria-pressed="false">
+              <span class="heart-burst-layer" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="heart-label">Save Kit</span>
+            </button>
           </div>
           <p class="micro-note">One-time download. Works in GoodNotes/tablets, US Letter printers, Microsoft Excel, and free Google Sheets.</p>
+
+          <div class="trust-strip">
+            <div class="trust-stat"><strong>108 Links</strong><span>Clickable PDF tabs</span></div>
+            <div class="trust-stat"><strong>3 Buckets</strong><span>Zero receipt logs</span></div>
+            <div class="trust-stat"><strong>$500 Jar</strong><span>Quick-win tiles</span></div>
+            <div class="trust-stat"><strong>$0 / mo</strong><span>No app renewals</span></div>
+          </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal data-delay="90" data-velocity-tilt>
           <div class="preview-stack">
             <img src="assets/adhd-page-5.png" alt="DopamineBudget 3-bucket safe-to-spend paycheck worksheet preview" class="preview-card preview-back" />
             <img src="assets/adhd-page-1.png" alt="DopamineBudget hyperlinked ADHD money binder cover preview" class="preview-card preview-front" />
@@ -67,13 +123,26 @@
 
     <section id="calculator" class="calc-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Free 60-Second Tool</p>
           <h2>Safe-to-Spend &amp; "ADHD Tax" Calculator</h2>
-          <p>Find out what is genuinely safe to spend this week, and see how much forgotten apps or impulse buys cost per year.</p>
+          <p>Find out what is genuinely safe to spend this week, or try a preset scenario below.</p>
         </div>
 
-        <div class="calc-card">
+        <div class="calc-card" data-reveal data-delay="60">
+          <div class="glide-bar-wrap">
+            <div class="glide-tabs" data-glide-group="presets" role="tablist" aria-label="Paycheck scenario presets">
+              <div class="glide-pill-indicator" aria-hidden="true"></div>
+              <button type="button" class="glide-tab is-active" data-preset='{"paycheck":"1800","bills":"980","savings":"280","unusedSubs":"45","impulseWk":"25"}'>Biweekly Default</button>
+              <button type="button" class="glide-tab" data-preset='{"paycheck":"1350","bills":"840","savings":"140","unusedSubs":"30","impulseWk":"18"}'>Tight Week</button>
+              <button type="button" class="glide-tab" data-preset='{"paycheck":"2350","bills":"1050","savings":"460","unusedSubs":"65","impulseWk":"40"}'>Tax Cut Sprint</button>
+            </div>
+            <button type="button" class="hold-confirm-btn" data-hold-reset title="Press and hold to restore original inputs">
+              <span class="hold-confirm-fill" aria-hidden="true"></span>
+              <span>Hold 1s to Reset Defaults</span>
+            </button>
+          </div>
+
           <div class="calc-grid">
             <div class="calc-inputs">
               <h3>1. Your 3-Bucket Payday Numbers</h3>
@@ -201,8 +270,9 @@
               <div class="result-cta">
                 <p>Want the hyperlinked ADHD binder + 4-tab spreadsheet to keep this effortless every payday?</p>
                 <div class="result-actions">
-                  <a href="https://littleartistpress.gumroad.com/l/dopaminebudget" class="btn btn-primary" data-checkout-link>Get the ADHD Kit — $15</a>
-                  <button type="button" class="btn btn-secondary" id="printPlanBtn">Print My Numbers</button>
+                  <a href="https://littleartistpress.gumroad.com/l/dopaminebudget" class="btn btn-primary" data-checkout-link><span class="btn-label">Get the ADHD Kit — $15</span></a>
+                  <button type="button" class="btn btn-secondary btn-progress" data-progress-btn><span class="btn-progress-fill" aria-hidden="true"></span><span class="btn-label">Copy My Summary</span></button>
+                  <button type="button" class="btn btn-secondary" id="printPlanBtn"><span class="btn-label">Print Numbers</span></button>
                 </div>
               </div>
             </div>
@@ -213,14 +283,23 @@
 
     <section id="whats-inside" class="inside-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Built for Executive Function</p>
           <h2>What Is Inside DopamineBudget</h2>
-          <p>Zero dense spreadsheets, zero shame after unplanned spending, and clickable tabs for tablet users.</p>
+          <p>Zero dense spreadsheets, zero shame after unplanned spending, and clickable tabs for tablet users. Click any page below to zoom.</p>
+        </div>
+
+        <div class="inside-controls" data-reveal>
+          <div class="glide-tabs" data-glide-group="inside" role="tablist" aria-label="Filter included kit parts">
+            <div class="glide-pill-indicator" aria-hidden="true"></div>
+            <button type="button" class="glide-tab is-active" data-filter="all">Everything Inside (2 Parts)</button>
+            <button type="button" class="glide-tab" data-filter="pdf">Hyperlinked PDF (10 Pages)</button>
+            <button type="button" class="glide-tab" data-filter="sheet">4-Tab Sheet (.xlsx)</button>
+          </div>
         </div>
 
         <div class="two-col-features">
-          <div class="feature-card">
+          <div class="feature-card" data-reveal data-inside-part="pdf" data-velocity-tilt>
             <h3>Part 1: Hyperlinked 10-Page PDF Binder</h3>
             <p class="feature-lead">Tap the top tabs in GoodNotes, Notability, or Samsung Notes to jump straight to any page, or print on US Letter paper.</p>
             <ul class="clean-list">
@@ -233,7 +312,7 @@
             </ul>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-reveal data-delay="80" data-inside-part="sheet" data-velocity-tilt>
             <h3>Part 2: Zero-Overwhelm 4-Tab Spreadsheet (.xlsx)</h3>
             <p class="feature-lead">Works in Microsoft Excel and free Google Sheets. Edit only white cells; Safe-to-Spend and yearly subscription leaks calculate automatically.</p>
             <ul class="clean-list">
@@ -246,20 +325,20 @@
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-item">
-            <img src="assets/adhd-page-4.png" alt="6-Step Payday Ritual Checklist page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="0" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/adhd-page-4.png" alt="6-Step Payday Ritual Checklist page" loading="lazy" /></div>
             <figcaption>6-Step Payday Ritual</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/adhd-page-5.png" alt="3-Bucket Safe-to-Spend Paycheck Sheet page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="60" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/adhd-page-5.png" alt="3-Bucket Safe-to-Spend Paycheck Sheet page" loading="lazy" /></div>
             <figcaption>3-Bucket Safe-to-Spend</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/adhd-page-7.png" alt="500 Dollar Dopamine Micro-Wins Jar page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="120" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/adhd-page-7.png" alt="500 Dollar Dopamine Micro-Wins Jar page" loading="lazy" /></div>
             <figcaption>$500 Quick-Win Tiles</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/adhd-page-8.png" alt="24-Hour Impulse Pause and Free Dopamine Menu page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="180" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/adhd-page-8.png" alt="24-Hour Impulse Pause and Free Dopamine Menu page" loading="lazy" /></div>
             <figcaption>24h Pause &amp; Dopamine Menu</figcaption>
           </figure>
         </div>
@@ -268,7 +347,7 @@
 
     <section id="buy" class="buy-section">
       <div class="container">
-        <div class="buy-box">
+        <div class="buy-box" data-reveal>
           <div class="buy-copy">
             <p class="eyebrow">Instant Digital Download</p>
             <h2>DopamineBudget ADHD Money Kit</h2>
@@ -278,11 +357,16 @@
               <li>4-tab Excel &amp; Google Sheets Safe-to-Spend workbook (.xlsx)</li>
               <li>Quick-Start guide for Google Sheets, Excel, tablet apps &amp; printing</li>
             </ul>
+            <button type="button" class="squash-toggle" data-squash-toggle aria-pressed="false">
+              <span class="squash-track"><span class="squash-thumb"></span></span>
+              <span>Compare vs. ~$109/yr budget subscriptions</span>
+            </button>
           </div>
-          <div class="buy-price-card">
+          <div class="buy-price-card" data-velocity-tilt>
             <span class="price-tag">$15</span>
             <span class="price-once">One-time payment</span>
-            <a href="https://littleartistpress.gumroad.com/l/dopaminebudget" class="btn btn-primary btn-block" data-checkout-link>Download the ADHD Kit</a>
+            <div class="price-compare-note hidden" data-compare-note>Pay $15 once instead of recurring annual app fees.</div>
+            <a href="https://littleartistpress.gumroad.com/l/dopaminebudget" class="btn btn-primary btn-block" data-checkout-link><span class="btn-label">Download the ADHD Kit</span></a>
             <p class="checkout-note">Want detailed 13-category tracking too? Grab the <a href="../">Classic ClearPaycheck Kit ($17)</a> or <a href="https://littleartistpress.gumroad.com/l/budget-bundle">get both in the $24 Bundle (Save $8)</a>.</p>
           </div>
         </div>
@@ -291,19 +375,19 @@
 
     <section id="faq" class="faq-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2>Frequently Asked Questions</h2>
         </div>
         <div class="faq-grid">
-          <details open>
+          <details open data-reveal>
             <summary>How is this different from a regular budget planner?</summary>
             <p>Regular budgets rely on remembering 12–15 spending categories and daily receipt logging. DopamineBudget uses 3 simple buckets, sequential payday checkboxes, a 24-hour impulse pause log, and a judgment-free Oops Reset page so one off-track week does not ruin the month.</p>
           </details>
-          <details>
+          <details data-reveal data-delay="40">
             <summary>Are the PDF tabs actually clickable on an iPad or tablet?</summary>
             <p>Yes. All 10 navigation tabs along the top of every page and the 8 cards on the cover contain internal PDF hyperlinks so you can tap directly between pages in GoodNotes, Notability, Samsung Notes, or any PDF app.</p>
           </details>
-          <details>
+          <details data-reveal data-delay="80">
             <summary>Do I need Microsoft Excel for the spreadsheet?</summary>
             <p>No. Upload the .xlsx file to free Google Drive and choose File -&gt; Save as Google Sheets. Every formula and dropdown transfers directly.</p>
           </details>
@@ -324,6 +408,7 @@
   </footer>
 
   <script src="https://gumroad.com/js/gumroad.js"></script>
+  <script src="../motion.js"></script>
   <script src="adhd.js"></script>
 </body>
 </html>
