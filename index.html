@@ -7,9 +7,20 @@
   <meta name="description" content="Calculate your paycheck-by-paycheck 50/30/20 split and exact debt-free date in 30 seconds. Download the matching Excel, Google Sheets, and 10-page printable PDF binder." />
   <meta name="p:domain_verify" content="5a903d804ce79faaa351937305f6fdbd" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home-luxe.css" />
 </head>
 <body data-kit-id="classic" data-base-path="">
+  <div class="luxe-canvas-bg" aria-hidden="true"></div>
   <div class="topbar-scroll-progress" aria-hidden="true"><div class="topbar-scroll-fill"></div></div>
+
+  <!-- Floating Desktop Waypoint Rail -->
+  <nav class="luxe-rail" aria-label="Page sections">
+    <a href="#top" class="is-active" data-label="Overview"></a>
+    <a href="#calculator" data-label="Calculator"></a>
+    <a href="#whats-inside" data-label="Inside Kit"></a>
+    <a href="#buy" data-label="Pricing"></a>
+    <a href="#faq" data-label="FAQ"></a>
+  </nav>
 
   <header class="topbar">
     <div class="container topbar-inner">
@@ -70,12 +81,12 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Editorial Luxury Hero -->
+    <section class="hero luxe-hero">
       <div class="container hero-grid">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow">Paycheck Budget &amp; Debt System</p>
-          <h1>Assign every dollar before payday, without paying monthly for a budgeting app</h1>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Paycheck Budget &amp; Debt System</p>
+          <h1>Assign every dollar <span class="hero-h1-accent">before payday</span>, without paying monthly for a budgeting app</h1>
           <p class="hero-sub">
             Run your numbers in the free paycheck and debt-free calculator below, then keep everything organized all year with a 6-tab Excel / Google Sheets workbook and 10-page printable binder.
           </p>
@@ -91,21 +102,52 @@
           <p class="micro-note">One-time download. Works in Microsoft Excel, free Google Sheets, and any PDF printer.</p>
 
           <div class="trust-strip">
-            <div class="trust-stat"><strong>6 Tabs</strong><span>Automated .xlsx</span></div>
-            <div class="trust-stat"><strong>10 Pages</strong><span>US Letter PDF</span></div>
-            <div class="trust-stat"><strong>$0 / mo</strong><span>No app renewals</span></div>
-            <div class="trust-stat"><strong>100%</strong><span>Local privacy</span></div>
+            <div class="trust-stat spotlight-card"><strong>308 Formulas</strong><span>Zero manual math</span></div>
+            <div class="trust-stat spotlight-card"><strong>10 Pages</strong><span>US Letter PDF</span></div>
+            <div class="trust-stat spotlight-card"><strong>$0 / mo</strong><span>No app renewals</span></div>
+            <div class="trust-stat spotlight-card"><strong>100%</strong><span>Local privacy</span></div>
           </div>
         </div>
 
         <div class="hero-visual" data-reveal data-delay="90" data-velocity-tilt>
-          <div class="preview-stack">
-            <img src="assets/binder-page-4.png" alt="ClearPaycheck printable paycheck-by-paycheck budget worksheet preview" class="preview-card preview-back" />
-            <img src="assets/binder-page-1.png" alt="ClearPaycheck budget and debt binder cover preview" class="preview-card preview-front" />
+          <div class="hero-stage spotlight-card">
+            <div class="hero-stage-ring" aria-hidden="true"></div>
+            <div class="preview-stack">
+              <img src="assets/binder-page-4.png" alt="ClearPaycheck printable paycheck-by-paycheck budget worksheet preview" class="preview-card preview-back" />
+              <img src="assets/binder-page-1.png" alt="ClearPaycheck budget and debt binder cover preview" class="preview-card preview-front" />
+            </div>
+            <div class="hero-telemetry" aria-label="Live paycheck telemetry">
+              <span class="hero-telemetry-dot"><i></i>Live Split</span>
+              <div class="hero-telemetry-pills">
+                <span id="heroTelNeeds">Needs $1,050</span>
+                <span id="heroTelWants">Wants $630</span>
+                <span id="heroTelSave">Save $420</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Craft Marquee -->
+    <div class="luxe-marquee" aria-hidden="true">
+      <div class="luxe-marquee-track">
+        <span class="luxe-marquee-item">6 Linked Tabs (.xlsx)</span>
+        <span class="luxe-marquee-item">308 Automated Formulas</span>
+        <span class="luxe-marquee-item">Zero-Based Paycheck Allocator</span>
+        <span class="luxe-marquee-item">10-Page US Letter Printable PDF</span>
+        <span class="luxe-marquee-item">Works in Free Google Sheets &amp; Excel</span>
+        <span class="luxe-marquee-item">10-Debt Snowball Engine</span>
+        <span class="luxe-marquee-item">$1,000 Savings Challenge Grid</span>
+        <span class="luxe-marquee-item">6 Linked Tabs (.xlsx)</span>
+        <span class="luxe-marquee-item">308 Automated Formulas</span>
+        <span class="luxe-marquee-item">Zero-Based Paycheck Allocator</span>
+        <span class="luxe-marquee-item">10-Page US Letter Printable PDF</span>
+        <span class="luxe-marquee-item">Works in Free Google Sheets &amp; Excel</span>
+        <span class="luxe-marquee-item">10-Debt Snowball Engine</span>
+        <span class="luxe-marquee-item">$1,000 Savings Challenge Grid</span>
+      </div>
+    </div>
 
     <!-- Free Interactive Calculator -->
     <section id="calculator" class="calc-section">
@@ -113,10 +155,10 @@
         <div class="section-head" data-reveal>
           <p class="eyebrow">Free Interactive Tool</p>
           <h2>Paycheck Split &amp; Debt-Free Date Calculator</h2>
-          <p>Enter your take-home pay and balances below, or test a quick scenario preset.</p>
+          <p>Enter your take-home pay and balances below, or switch scenario presets cleanly.</p>
         </div>
 
-        <div class="calc-card" data-reveal data-delay="60">
+        <div class="calc-card spotlight-card" data-reveal data-delay="60">
           <div class="glide-bar-wrap">
             <div class="glide-tabs" data-glide-group="presets" role="tablist" aria-label="Paycheck scenario presets">
               <div class="glide-pill-indicator" aria-hidden="true"></div>
@@ -280,7 +322,35 @@
         <div class="section-head" data-reveal>
           <p class="eyebrow">Complete Bundle</p>
           <h2>What You Get in the ClearPaycheck Kit</h2>
-          <p>Built for Microsoft Excel, free Google Sheets, and US Letter printers or tablet PDF apps. Click any page below to zoom.</p>
+          <p>Explore every automated sheet tab or click any binder preview page to inspect in full size.</p>
+        </div>
+
+        <!-- Interactive Workbench Explorer -->
+        <div class="workbench-card spotlight-card" data-reveal data-workbench>
+          <div class="workbench-head">
+            <h3>Interactive Workbook Tour</h3>
+            <div class="glide-tabs" data-glide-group="workbench" role="tablist" aria-label="Explore spreadsheet tabs">
+              <div class="glide-pill-indicator" aria-hidden="true"></div>
+              <button type="button" class="glide-tab is-active" data-wb-tab="dashboard">Overview Dashboard</button>
+              <button type="button" class="glide-tab" data-wb-tab="planner">Paycheck Planner</button>
+              <button type="button" class="glide-tab" data-wb-tab="snowball">Debt Snowball</button>
+              <button type="button" class="glide-tab" data-wb-tab="sinking">Sinking Funds</button>
+            </div>
+          </div>
+          <div class="workbench-body">
+            <div>
+              <span class="wb-badge" data-wb-badge>Tab 2 • Overview Dashboard</span>
+              <h4 class="wb-title" data-wb-title>See every paycheck bucket, chart, and variance in one screen</h4>
+              <p class="wb-desc" data-wb-desc>Pulls totals live from your Expense Log and Paycheck Planner so you never manually update summary formulas.</p>
+              <code class="wb-formula" data-wb-formula>=SUMIF('Expense Log'!$D$7:$D$306, B14, 'Expense Log'!$F$7:$F$306)</code>
+            </div>
+            <div class="wb-preview" data-wb-preview>
+              <div class="wb-kpi"><small>Monthly Take-Home</small><strong>$4,550</strong></div>
+              <div class="wb-kpi"><small>50 / 30 / 20 Health</small><strong>Auto-Graded</strong></div>
+              <div class="wb-kpi"><small>Live Charts</small><strong>Bar + Doughnut</strong></div>
+              <div class="wb-kpi"><small>Linked Categories</small><strong>13 Presets</strong></div>
+            </div>
+          </div>
         </div>
 
         <div class="inside-controls" data-reveal>
@@ -293,7 +363,7 @@
         </div>
 
         <div class="two-col-features">
-          <div class="feature-card" data-reveal data-inside-part="sheet" data-velocity-tilt>
+          <div class="feature-card spotlight-card" data-reveal data-inside-part="sheet" data-velocity-tilt>
             <h3>Part 1: 6-Tab Automated Spreadsheet (.xlsx)</h3>
             <p class="feature-lead">Type only into white cells. Totals, 50/30/20 targets, charts, and payoff months update automatically.</p>
             <ul class="clean-list">
@@ -306,7 +376,7 @@
             </ul>
           </div>
 
-          <div class="feature-card" data-reveal data-delay="80" data-inside-part="pdf" data-velocity-tilt>
+          <div class="feature-card spotlight-card" data-reveal data-delay="80" data-inside-part="pdf" data-velocity-tilt>
             <h3>Part 2: 10-Page Printable PDF Binder (US Letter)</h3>
             <p class="feature-lead">Calming sage-and-cream pages formatted for home printers, binders, or GoodNotes on a tablet.</p>
             <ul class="clean-list">
@@ -321,19 +391,19 @@
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-item" data-reveal data-delay="0" data-velocity-tilt>
+          <figure class="gallery-item spotlight-card" data-reveal data-delay="0" data-velocity-tilt>
             <div class="skeleton-wrap"><img src="assets/binder-page-4.png" alt="Paycheck-by-Paycheck Worksheet page" loading="lazy" /></div>
             <figcaption>Paycheck-by-Paycheck Sheet</figcaption>
           </figure>
-          <figure class="gallery-item" data-reveal data-delay="60" data-velocity-tilt>
+          <figure class="gallery-item spotlight-card" data-reveal data-delay="60" data-velocity-tilt>
             <div class="skeleton-wrap"><img src="assets/binder-page-6.png" alt="Debt Snowball Payoff Sheet page" loading="lazy" /></div>
             <figcaption>Debt Snowball Progress Sheet</figcaption>
           </figure>
-          <figure class="gallery-item" data-reveal data-delay="120" data-velocity-tilt>
+          <figure class="gallery-item spotlight-card" data-reveal data-delay="120" data-velocity-tilt>
             <div class="skeleton-wrap"><img src="assets/binder-page-7.png" alt="Sinking Funds Tracker page" loading="lazy" /></div>
             <figcaption>Sinking Funds Thermometers</figcaption>
           </figure>
-          <figure class="gallery-item" data-reveal data-delay="180" data-velocity-tilt>
+          <figure class="gallery-item spotlight-card" data-reveal data-delay="180" data-velocity-tilt>
             <div class="skeleton-wrap"><img src="assets/binder-page-8.png" alt="1000 Dollar Savings Challenge page" loading="lazy" /></div>
             <figcaption>$1,000 Savings Challenge Grid</figcaption>
           </figure>
@@ -344,7 +414,7 @@
     <!-- Pricing / Buy -->
     <section id="buy" class="buy-section">
       <div class="container">
-        <div class="buy-box" data-reveal>
+        <div class="buy-box luxe-buy-box" data-reveal>
           <div class="buy-copy">
             <p class="eyebrow">Instant Digital Download</p>
             <h2>ClearPaycheck Budget &amp; Debt Kit</h2>
@@ -359,7 +429,8 @@
               <span>Compare vs. ~$109/yr budget subscriptions</span>
             </button>
           </div>
-          <div class="buy-price-card" data-velocity-tilt>
+          <div class="buy-price-card spotlight-card" data-velocity-tilt>
+            <span class="luxe-price-ribbon">Flagship Classic Edition</span>
             <span class="price-tag">$17</span>
             <span class="price-once">One-time payment</span>
             <div class="price-compare-note hidden" data-compare-note>Pay $17 once instead of recurring annual app fees.</div>
@@ -412,6 +483,7 @@
 
   <script src="https://gumroad.com/js/gumroad.js"></script>
   <script src="motion.js"></script>
+  <script src="home-luxe.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
