@@ -1612,51 +1612,55 @@ details p {
 
 @media (max-width: 600px) {
   .topbar .container {
-    width: 95%;
+    width: 96%;
   }
 
   .topbar-inner {
     gap: 6px;
-    padding: 10px 0;
+    padding: 9px 0;
   }
 
   .brand {
-    gap: 6px;
+    gap: 5px;
+    min-width: 0;
   }
 
   .brand-mark {
-    width: 28px;
-    height: 28px;
-    font-size: 0.72rem;
+    width: 26px;
+    height: 26px;
+    font-size: 0.68rem;
     border-radius: 7px;
+    flex-shrink: 0;
   }
 
   .brand-name {
-    font-size: 0.86rem;
+    font-size: 0.76rem;
     white-space: nowrap;
   }
 
   .nav-links {
-    gap: 5px;
+    gap: 4px;
+    flex-shrink: 0;
   }
 
   .nav-links .btn-sm {
-    padding: 6px 9px;
-    font-size: 0.72rem;
+    padding: 6px 7px;
+    font-size: 0.68rem;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .origin-menu-btn {
-    height: 32px;
-    padding: 0 8px;
-    font-size: 0.72rem;
+    height: 30px;
+    padding: 0 7px;
+    font-size: 0.68rem;
     white-space: nowrap;
+    gap: 3px;
   }
 
   .search-expand {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
 
   .search-trigger {
