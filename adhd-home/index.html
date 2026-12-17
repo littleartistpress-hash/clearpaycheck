@@ -16,22 +16,31 @@
       --cream: #fbf8f3;
     }
     .timer-display {
+      font-family: "Fraunces", Georgia, serif;
       font-size: 2.6rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--forest);
       font-variant-numeric: tabular-nums;
-      margin: 6px 0 12px;
+      margin: 4px 0 8px;
+      line-height: 1;
     }
     .step-check {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
-      background: var(--cream);
+      padding: 11px 13px;
+      background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       margin-bottom: 8px;
       cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+    .step-check:hover {
+      border-color: var(--sage-med);
+      transform: translateX(2px);
     }
     .step-check input:checked + span {
       text-decoration: line-through;
@@ -39,7 +48,9 @@
     }
   </style>
 </head>
-<body>
+<body data-kit-id="adhd-home" data-base-path="../">
+  <div class="topbar-scroll-progress" aria-hidden="true"><div class="topbar-scroll-fill"></div></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
@@ -49,8 +60,50 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#calculator">10-Min Rescue</a>
         <a href="#whats-inside">What Is Inside</a>
-        <a href="../adhd/">ADHD Budget Kit</a>
-        <a href="#buy" class="btn btn-sm btn-primary">Get Home Reset — $15</a>
+
+        <div class="search-expand">
+          <button type="button" class="search-trigger" aria-label="Search kits and tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Search</span>
+            <kbd class="search-kbd">/</kbd>
+          </button>
+          <input type="search" class="search-input" placeholder="Search kits, tabs, FAQ..." aria-label="Search kits and sections" />
+          <div class="search-results" role="listbox" aria-label="Search results"></div>
+        </div>
+
+        <div class="origin-menu-wrap">
+          <button type="button" class="origin-menu-btn" aria-expanded="false" aria-haspopup="true">
+            <span>All 4 Kits</span>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="origin-popover">
+            <div class="origin-popover-list">
+              <div class="origin-hover-bg"></div>
+              <a class="origin-item" data-kit="classic" href="../">
+                <span><strong>ClearPaycheck Classic</strong><small>6-Tab Paycheck &amp; Debt Kit</small></span>
+                <span class="origin-tag">$17</span>
+              </a>
+              <a class="origin-item" data-kit="adhd" href="../adhd/">
+                <span><strong>DopamineBudget ADHD</strong><small>Safe-to-Spend &amp; 108 PDF Links</small></span>
+                <span class="origin-tag">$15</span>
+              </a>
+              <a class="origin-item" data-kit="home" href="../home/">
+                <span><strong>HomeLaunch Kit</strong><small>Closing Cash &amp; Reno Tracker</small></span>
+                <span class="origin-tag">$19</span>
+              </a>
+              <a class="origin-item" data-kit="adhd-home" href="#top">
+                <span><strong>DopamineHome Kit</strong><small>10-Min Rescue &amp; Meal Matrix</small></span>
+                <span class="origin-tag">$15</span>
+              </a>
+              <a class="origin-item" data-kit="bundle" href="https://littleartistpress.gumroad.com/l/budget-bundle">
+                <span><strong>Complete Budget Bundle</strong><small>Classic + ADHD Kits (Save $8)</small></span>
+                <span class="origin-tag">$24</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#buy" class="btn btn-sm btn-primary"><span class="btn-label">Get Home Reset — $15</span></a>
       </nav>
     </div>
   </header>
@@ -58,20 +111,32 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy" data-reveal>
           <p class="eyebrow">ADHD Home, Meals &amp; Chore System</p>
           <h1>Reset any room in 10 minutes without cleaning perfectionism</h1>
           <p class="hero-sub">
             Pick one room below, hit start on the 10-minute Chaos Rescue timer, and follow 5 simple checkboxes—then save money on tired nights with our hyperlinked 10-page PDF binder and 3-tab spreadsheet.
           </p>
           <div class="hero-actions">
-            <a href="#calculator" class="btn btn-primary">Try Free 10-Min Rescue</a>
-            <a href="#whats-inside" class="btn btn-secondary">Preview the $15 Kit</a>
+            <a href="#calculator" class="btn btn-primary"><span class="btn-label">Try Free 10-Min Rescue</span></a>
+            <a href="#whats-inside" class="btn btn-secondary"><span class="btn-label">Preview the $15 Kit</span></a>
+            <button type="button" class="liquid-heart-btn" data-liquid-heart aria-pressed="false">
+              <span class="heart-burst-layer" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="heart-label">Save Kit</span>
+            </button>
           </div>
           <p class="micro-note">Includes 108 clickable PDF tabs for GoodNotes/tablets, US Letter print pages, and Google Sheets/Excel.</p>
+
+          <div class="trust-strip">
+            <div class="trust-stat"><strong>108 Links</strong><span>GoodNotes tabs</span></div>
+            <div class="trust-stat"><strong>10 Meals</strong><span>4-ingredient quick</span></div>
+            <div class="trust-stat"><strong>3 Tabs</strong><span>Auto-grocery sheet</span></div>
+            <div class="trust-stat"><strong>10 Min</strong><span>Zero-guilt reset</span></div>
+          </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal data-delay="90" data-velocity-tilt>
           <div class="preview-stack">
             <img src="assets/adhd-home-page-3.png" alt="DopamineHome 5-minute chaos rescue room reset checklist" class="preview-card preview-back" />
             <img src="assets/adhd-home-page-1.png" alt="DopamineHome hyperlinked ADHD cleaning and meal binder cover" class="preview-card preview-front" />
@@ -82,13 +147,26 @@
 
     <section id="calculator" class="calc-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Free Interactive Rescue &amp; Meal Tool</p>
           <h2>10-Minute Room Rescue + Takeout Saver</h2>
           <p>Do just what you can before the timer hits 0:00, and see what low-energy meals save per year.</p>
         </div>
 
-        <div class="calc-card">
+        <div class="calc-card" data-reveal data-delay="60">
+          <div class="glide-bar-wrap">
+            <div class="glide-tabs" data-glide-group="presets" role="tablist" aria-label="Takeout and room scenarios">
+              <div class="glide-pill-indicator" aria-hidden="true"></div>
+              <button type="button" class="glide-tab is-active" data-preset='{"roomPick":"Bedroom","deliveriesWk":"2","orderCost":"28"}'>Balanced (2x/wk)</button>
+              <button type="button" class="glide-tab" data-preset='{"roomPick":"Kitchen","deliveriesWk":"4","orderCost":"34"}'>Exhausted Week (4x/wk)</button>
+              <button type="button" class="glide-tab" data-preset='{"roomPick":"Desk / Office","deliveriesWk":"1","orderCost":"24"}'>Low-Spend Reset</button>
+            </div>
+            <button type="button" class="hold-confirm-btn" data-hold-reset title="Press and hold to restore original inputs">
+              <span class="hold-confirm-fill" aria-hidden="true"></span>
+              <span>Hold 1s to Reset Defaults</span>
+            </button>
+          </div>
+
           <div class="calc-grid">
             <div class="calc-inputs">
               <h3>1. Interactive 10-Min Chaos Rescue</h3>
@@ -108,8 +186,8 @@
                 </div>
               </div>
               <div class="result-actions" style="margin-bottom: 18px;">
-                <button type="button" class="btn btn-primary" id="startTimerBtn">Start 10-Min Timer</button>
-                <button type="button" class="btn btn-secondary" id="resetTimerBtn">Reset</button>
+                <button type="button" class="btn btn-primary" id="startTimerBtn"><span class="btn-label">Start 10-Min Timer</span></button>
+                <button type="button" class="btn btn-secondary" id="resetTimerBtn"><span class="btn-label">Reset Timer</span></button>
               </div>
 
               <div id="rescueChecklist">
@@ -157,7 +235,8 @@
               <div class="result-cta">
                 <p>Want the hyperlinked 10-page ADHD Home &amp; Meal binder + 3-tab automated grocery &amp; chore workbook?</p>
                 <div class="result-actions">
-                  <a href="#buy" class="btn btn-primary" data-checkout-link>Get DopamineHome — $15</a>
+                  <a href="https://littleartistpress.gumroad.com/l/dopaminehome" class="btn btn-primary" data-checkout-link><span class="btn-label">Get DopamineHome — $15</span></a>
+                  <button type="button" class="btn btn-secondary btn-progress" data-progress-btn><span class="btn-progress-fill" aria-hidden="true"></span><span class="btn-label">Copy My Savings</span></button>
                 </div>
               </div>
             </div>
@@ -168,14 +247,23 @@
 
     <section id="whats-inside" class="inside-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Executive-Function Friendly</p>
           <h2>What Is Inside DopamineHome</h2>
-          <p>Built for real low-energy days, laundry mountains, and tired evenings when deciding what to eat feels impossible.</p>
+          <p>Built for real low-energy days, laundry mountains, and tired evenings when deciding what to eat feels impossible. Click any page to zoom.</p>
+        </div>
+
+        <div class="inside-controls" data-reveal>
+          <div class="glide-tabs" data-glide-group="inside" role="tablist" aria-label="Filter included kit parts">
+            <div class="glide-pill-indicator" aria-hidden="true"></div>
+            <button type="button" class="glide-tab is-active" data-filter="all">Everything Inside (2 Parts)</button>
+            <button type="button" class="glide-tab" data-filter="pdf">Hyperlinked PDF (10 Pages)</button>
+            <button type="button" class="glide-tab" data-filter="sheet">3-Tab Sheet (.xlsx)</button>
+          </div>
         </div>
 
         <div class="two-col-features">
-          <div class="feature-card">
+          <div class="feature-card" data-reveal data-inside-part="pdf" data-velocity-tilt>
             <h3>Part 1: Hyperlinked 10-Page PDF Binder</h3>
             <p class="feature-lead">Tap the top tabs on GoodNotes/iPad or print on US Letter paper.</p>
             <ul class="clean-list">
@@ -187,7 +275,7 @@
             </ul>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-reveal data-delay="80" data-inside-part="sheet" data-velocity-tilt>
             <h3>Part 2: 3-Tab Automated Spreadsheet (.xlsx)</h3>
             <p class="feature-lead">Works in Microsoft Excel and free Google Sheets.</p>
             <ul class="clean-list">
@@ -199,20 +287,20 @@
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-item">
-            <img src="assets/adhd-home-page-3.png" alt="5-minute chaos rescue page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="0" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/adhd-home-page-3.png" alt="5-minute chaos rescue page" loading="lazy" /></div>
             <figcaption>5-Min Chaos Rescue</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/adhd-home-page-6.png" alt="No brain power meal matrix page" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="60" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/adhd-home-page-6.png" alt="No brain power meal matrix page" loading="lazy" /></div>
             <figcaption>No-Brain Meals</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/adhd-home-page-8.png" alt="Gentle daily care meds and water strip" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="120" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/adhd-home-page-8.png" alt="Gentle daily care meds and water strip" loading="lazy" /></div>
             <figcaption>Daily Care &amp; Meds</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/adhd-home-page-9.png" alt="Laundry mountain and doom pile breaker" loading="lazy" />
+          <figure class="gallery-item" data-reveal data-delay="180" data-velocity-tilt>
+            <div class="skeleton-wrap"><img src="assets/adhd-home-page-9.png" alt="Laundry mountain and doom pile breaker" loading="lazy" /></div>
             <figcaption>Doom Pile Breaker</figcaption>
           </figure>
         </div>
@@ -221,7 +309,7 @@
 
     <section id="buy" class="buy-section">
       <div class="container">
-        <div class="buy-box">
+        <div class="buy-box" data-reveal>
           <div class="buy-copy">
             <p class="eyebrow">Instant Digital Download</p>
             <h2>DopamineHome ADHD Home &amp; Meal Kit</h2>
@@ -231,11 +319,16 @@
               <li>3-tab automated Google Sheets &amp; Excel chore/meal/grocery workbook</li>
               <li>Quick-Start guide included</li>
             </ul>
+            <button type="button" class="squash-toggle" data-squash-toggle aria-pressed="false">
+              <span class="squash-track"><span class="squash-thumb"></span></span>
+              <span>Compare vs. ~$109/yr meal &amp; cleaning apps</span>
+            </button>
           </div>
-          <div class="buy-price-card">
+          <div class="buy-price-card" data-velocity-tilt>
             <span class="price-tag">$15</span>
             <span class="price-once">One-time payment</span>
-            <a href="https://littleartistpress.gumroad.com/l/dopaminehome" class="btn btn-primary btn-block" data-checkout-link>Download DopamineHome</a>
+            <div class="price-compare-note hidden" data-compare-note>Swapping just one delivery order pays for this entire kit twice.</div>
+            <a href="https://littleartistpress.gumroad.com/l/dopaminehome" class="btn btn-primary btn-block" data-checkout-link><span class="btn-label">Download DopamineHome</span></a>
             <p class="checkout-note">Pair with <a href="../adhd/">DopamineBudget ADHD Money Kit ($15)</a> or <a href="../home/">HomeLaunch ($19)</a>.</p>
           </div>
         </div>
@@ -263,6 +356,7 @@
   </div>
 
   <script src="https://gumroad.com/js/gumroad.js"></script>
+  <script src="../motion.js"></script>
   <script src="adhd-home.js"></script>
 </body>
 </html>
