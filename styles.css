@@ -1611,6 +1611,53 @@ details p {
 }
 
 @media (max-width: 600px) {
+  .topbar-inner {
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+    border-radius: 8px;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+  }
+
+  .nav-links {
+    gap: 6px;
+  }
+
+  .nav-links .btn-sm {
+    padding: 7px 10px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .origin-menu-btn {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .search-expand {
+    width: 34px;
+    height: 34px;
+  }
+
+  .search-expand.is-open {
+    width: 122px;
+  }
+
   .field-row.two-col,
   .split-cards,
   .debt-stats {
@@ -1630,7 +1677,7 @@ details p {
   .origin-popover,
   .search-results {
     position: fixed;
-    top: 64px;
+    top: 58px;
     left: 12px;
     right: 12px;
     width: auto;
