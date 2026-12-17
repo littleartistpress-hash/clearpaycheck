@@ -7,31 +7,31 @@
 
   const SEARCH_INDEX = [
     {
-      title: "ClearPaycheck Budget & Debt Kit ($17)",
+      title: "ClearPaycheck Budget & Debt Kit ($5)",
       meta: "Paycheck split, 6-tab .xlsx + 10-page binder",
       href: `${basePath}`,
       keys: "paycheck budget debt snowball 50 30 20 sinking funds excel sheets",
     },
     {
-      title: "DopamineBudget ADHD Money Kit ($15)",
+      title: "DopamineBudget ADHD Money Kit ($5)",
       meta: "3-bucket Safe-to-Spend, ADHD Tax Radar & 108 PDF links",
       href: `${basePath}adhd/`,
       keys: "adhd budget dopamine safe to spend impulse pause subscription tax",
     },
     {
-      title: "HomeLaunch First-Home & Renovation Kit ($19)",
+      title: "HomeLaunch First-Home & Renovation Kit ($7)",
       meta: "Cash-to-close, walkthrough scorecard & contractor bids",
       href: `${basePath}home/`,
       keys: "home buyer mortgage closing cost renovation contractor down payment",
     },
     {
-      title: "DopamineHome ADHD Home & Meal Kit ($15)",
+      title: "DopamineHome ADHD Home & Meal Kit ($5)",
       meta: "10-min chaos rescue, no-brain meals & auto-grocery",
       href: `${basePath}adhd-home/`,
       keys: "adhd cleaning chaos rescue meal grocery laundry doom pile",
     },
     {
-      title: "Complete Budget Bundle ($24 — Save $8)",
+      title: "Complete Budget Bundle ($9 — Save $1)",
       meta: "ClearPaycheck Classic + DopamineBudget ADHD together",
       href: "https://littleartistpress.gumroad.com/l/budget-bundle",
       keys: "bundle save both paycheck adhd discount",
@@ -368,9 +368,9 @@
       const priceEl = document.querySelector(btn.dataset.targetPrice || ".price-tag");
       const onceEl = document.querySelector(btn.dataset.targetOnce || ".price-once");
       const compareEl = document.querySelector("[data-compare-note]");
-      const basePrice = priceEl ? priceEl.textContent.trim() : "$17";
+      const basePrice = priceEl ? priceEl.textContent.trim() : "$5";
       const baseOnce = onceEl ? onceEl.textContent.trim() : "One-time payment";
-      const baseNumeric = Number(basePrice.replace(/[^0-9.]/g, "")) || 17;
+      const baseNumeric = Number(basePrice.replace(/[^0-9.]/g, "")) || 5;
 
       btn.addEventListener("click", () => {
         const nextPressed = btn.getAttribute("aria-pressed") !== "true";
