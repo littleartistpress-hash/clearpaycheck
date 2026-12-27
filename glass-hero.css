@@ -78,22 +78,52 @@ body[data-kit-id="classic"] .brand-mark {
 }
 
 body[data-kit-id="classic"] .brand-name,
-body[data-kit-id="classic"] .nav-links > a {
+body[data-kit-id="classic"] .nav-links > a:not(.btn-primary) {
   color: rgba(241, 241, 244, 0.85);
 }
 
-body[data-kit-id="classic"] .nav-links > a:hover {
+body[data-kit-id="classic"] .nav-links > a:not(.btn-primary):hover {
   color: #ffffff;
 }
 
-body[data-kit-id="classic"] .search-trigger,
+body[data-kit-id="classic"] .nav-links > a.btn-primary,
+body[data-kit-id="classic"] .btn-primary {
+  background: #ececef;
+  color: #09090d;
+  border: 1px solid #ececef;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+body[data-kit-id="classic"] .nav-links > a.btn-primary:hover,
+body[data-kit-id="classic"] .btn-primary:hover {
+  background: var(--glass-emerald);
+  border-color: var(--glass-emerald);
+  color: #06140c;
+  box-shadow: 0 14px 34px rgba(54, 214, 126, 0.32);
+}
+
+body[data-kit-id="classic"] .search-expand {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--glass-border);
+}
+
+body[data-kit-id="classic"] .search-expand svg {
+  color: var(--glass-lavender);
+}
+
+body[data-kit-id="classic"] .search-trigger {
+  background: transparent;
+  border-color: transparent;
+  color: rgba(241, 241, 244, 0.84);
+}
+
 body[data-kit-id="classic"] .origin-menu-btn {
   background: rgba(255, 255, 255, 0.06);
   border-color: var(--glass-border);
   color: var(--glass-ink);
 }
 
-body[data-kit-id="classic"] .search-trigger:hover,
+body[data-kit-id="classic"] .search-expand:hover,
 body[data-kit-id="classic"] .origin-menu-btn:hover {
   background: rgba(255, 255, 255, 0.11);
   border-color: var(--glass-border-hi);
@@ -225,12 +255,23 @@ body[data-kit-id="classic"] .origin-tag {
 /* Visible subtle highlight overlay on hover (real glass canvas draws base state) */
 .glass-dom-link:hover,
 .glass-dom-signin:hover {
-  color: #ffffff;
+  color: transparent;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.9);
+  text-underline-offset: 4px;
 }
 
 .glass-dom-panel {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   pointer-events: none;
+}
+
+.glass-dom-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .glass-dom-h1 {
@@ -411,8 +452,8 @@ body[data-kit-id="classic"] .origin-tag {
 /* Floating "← Back" label centered on the 3D WebGL smoked-glass sliver */
 .glass-back-btn {
   position: absolute;
-  left: 21.9%;
-  top: 23.8%;
+  left: 0;
+  top: 0;
   transform: translate(-50%, -50%) scale(0.85);
   z-index: 6;
   background: transparent;
@@ -420,19 +461,28 @@ body[data-kit-id="classic"] .origin-tag {
   padding: 18px 26px;
   color: #ffffff;
   font-family: "Inter", system-ui, sans-serif;
-  font-size: clamp(12px, 0.66vw, 15px);
+  font-size: clamp(12px, 0.68vw, 15px);
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.34s var(--glass-ease), color 0.2s ease;
+  white-space: nowrap;
+  transition: opacity 0.28s ease, color 0.2s ease;
 }
 
 .glass-hero.is-shattered .glass-back-btn.is-visible {
   opacity: 1;
   pointer-events: auto;
-  transform: translate(-50%, -50%) scale(1);
+}
+
+.glass-hero.is-fallback .glass-back-btn {
+  left: 21.9%;
+  top: 23.8%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #17171d;
+  border-radius: 10px;
 }
 
 .glass-back-btn:hover,
@@ -917,6 +967,36 @@ body[data-kit-id="classic"] .warn-box {
   background: rgba(245, 158, 11, 0.14);
   border-color: rgba(245, 158, 11, 0.36);
   color: #fcd34d;
+}
+
+body[data-kit-id="classic"] .result-cta {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--glass-ink);
+}
+
+body[data-kit-id="classic"] .result-cta p {
+  color: #f1f1f4;
+}
+
+body[data-kit-id="classic"] .luxe-buy-box h2,
+body[data-kit-id="classic"] .buy-checks li,
+body[data-kit-id="classic"] .buy-copy p {
+  color: var(--glass-ink);
+}
+
+body[data-kit-id="classic"] .buy-checks li {
+  color: rgba(241, 241, 244, 0.85);
+}
+
+body[data-kit-id="classic"] .squash-toggle {
+  color: rgba(241, 241, 244, 0.84);
+}
+
+/* Guarantee scrolled sections never stall at opacity 0 during fast jump-scrolls */
+body[data-kit-id="classic"] [data-reveal] {
+  opacity: 1;
+  transform: none;
 }
 
 /* Buttons harmonize to smoked-glass light pill -> emerald hover */

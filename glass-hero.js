@@ -282,14 +282,14 @@ function initGlassHero(renderer) {
   const navPrintMat = new THREE.MeshBasicMaterial({ map: navTex, transparent: true, depthWrite: false });
 
   function layoutRects() {
-    const padX = panelW_px() * 0.068;
+    const padX = panelW_px() * 0.056;
     const h = panelH;
-    const s = Math.max(S, 0.52);
-    const hlSize = Math.min(panelW_px() * 0.078, h * 0.2);
-    const eyebrowY = h * 0.135;
-    const hlY = eyebrowY + Math.max(24, 38 * s);
+    const s = Math.max(S, 0.56);
+    const hlSize = Math.min(panelW_px() * 0.072, h * 0.185);
+    const eyebrowY = h * 0.14;
+    const hlY = eyebrowY + Math.max(24, 36 * s);
     const subY = hlY + hlSize * 0.97 * 2 + Math.max(18, 28 * s);
-    const btnY = subY + Math.max(46, 72 * s);
+    const btnY = subY + Math.max(58, 92 * s);
     const pillW = Math.max(112, 132 * S);
     const pillH = Math.max(34, 42 * S);
     return { padX, h, s, hlSize, eyebrowY, hlY, subY, btnY, pillW, pillH };
@@ -298,25 +298,24 @@ function initGlassHero(renderer) {
 
   function drawPanelCanvas() {
     const dpr = Math.max(1.5, Math.min(window.devicePixelRatio || 1, 2));
-    const cw = Math.round(blockW * dpr);
-    const ch = Math.round(panelH * dpr);
-    panelCanvas.width = cw;
-    panelCanvas.height = ch;
-    const ctx = panelCanvas.getContext("2d");
+    const freshCanvas = document.createElement("canvas");
+    freshCanvas.width = Math.round(blockW * dpr);
+    freshCanvas.height = Math.round(panelH * dpr);
+    const ctx = freshCanvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, blockW, panelH);
 
     const { padX, h, hlSize, eyebrowY, hlY, subY, btnY, pillW, pillH } = layoutRects();
     const eyeSize = Math.max(9.5, 11 * S);
-    const subSize = Math.max(12.5, Math.min(20, 18.5 * S));
+    const subSize = Math.max(12, Math.min(18, 17 * S));
     const footSize = Math.max(9.5, 11 * S);
 
-    // Eyebrow
+    // Eyebrow (kept short so it stays cleanly inside hero shard A)
     ctx.font = `500 ${eyeSize}px "Inter", "Segoe UI", system-ui, sans-serif`;
-    ctx.fillStyle = "rgba(255,255,255,0.38)";
+    ctx.fillStyle = "rgba(255,255,255,0.40)";
+    ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    const eyeText = "PAYCHECK & DEBT SYSTEM  ·  $5 ONE-TIME";
-    drawTrackedText(ctx, eyeText, padX, eyebrowY, eyeSize * 0.2);
+    drawTrackedText(ctx, "PAYCHECK & DEBT KIT", padX, eyebrowY, eyeSize * 0.2);
 
     // Two-line headline with #dcdce0 -> #bdbdc3 vertical gradient
     ctx.font = `500 ${hlSize}px "Inter", "Segoe UI", system-ui, sans-serif`;
@@ -328,12 +327,13 @@ function initGlassHero(renderer) {
     drawTrackedText(ctx, "Clarity", padX, hlY, ls);
     drawTrackedText(ctx, "in every dollar.", padX, hlY + hlSize * 0.97, ls);
 
-    // Two-line sub
+    // Clean short lines that sit cleanly inside shard A without clipping important numbers
     ctx.font = `400 ${subSize}px "Inter", "Segoe UI", system-ui, sans-serif`;
-    ctx.fillStyle = "rgba(255,255,255,0.55)";
-    const lh = subSize * 1.5;
-    ctx.fillText("Split every paycheck and see your debt-free date free in the browser.", padX, subY);
-    ctx.fillText("Download the 6-tab sheet and 10-page binder once for $5.", padX, subY + lh);
+    ctx.fillStyle = "rgba(255,255,255,0.58)";
+    const lh = subSize * 1.48;
+    ctx.fillText("Split every paycheck and see your debt-free", padX, subY);
+    ctx.fillText("date free. Keep the 6-tab sheet + 10-page", padX, subY + lh);
+    ctx.fillText("binder once for $5.", padX, subY + lh * 2);
 
     // "Open calc" light pill button
     roundRectPath(ctx, padX, btnY, pillW, pillH, 6);
@@ -348,26 +348,34 @@ function initGlassHero(renderer) {
     // "What's inside →" link
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(240,240,244,0.88)";
-    ctx.fillText("What\u2019s inside \u2192", padX + pillW + Math.max(20, 28 * S), btnY + pillH / 2 + 0.5);
+    ctx.fillText("What\u2019s inside \u2192", padX + pillW + Math.max(18, 26 * S), btnY + pillH / 2 + 0.5);
 
-    // Bottom corner captions
+    // Bottom corner captions (compact so neither gets sliced by cut lines!)
     ctx.font = `400 ${footSize}px "Inter", system-ui, sans-serif`;
-    ctx.fillStyle = "rgba(255,255,255,0.34)";
+    ctx.fillStyle = "rgba(255,255,255,0.36)";
     ctx.textBaseline = "bottom";
     ctx.fillText("\u00a9 Little Artist Press", padX, h - Math.max(18, 28 * S));
     ctx.textAlign = "right";
-    ctx.fillText("Excel  \u00b7  Google Sheets  \u00b7  PDF  ($5 / $9 Bundle)", blockW - padX, h - Math.max(18, 28 * S));
+    ctx.fillText("Excel \u00b7 Sheets \u00b7 PDF", blockW - padX, h - Math.max(18, 28 * S));
     ctx.textAlign = "left";
 
-    panelTex.needsUpdate = true;
+    const oldTex = panelTex;
+    panelCanvas = freshCanvas;
+    panelTex = new THREE.CanvasTexture(freshCanvas);
+    panelTex.colorSpace = THREE.SRGBColorSpace;
+    panelTex.anisotropy = 4;
+    panelPrintMat.map = panelTex;
+    panelPrintMat.needsUpdate = true;
+    oldTex.dispose();
     syncDomOverlayGeometry();
   }
 
   function drawNavCanvas() {
     const dpr = Math.max(1.5, Math.min(window.devicePixelRatio || 1, 2));
-    navCanvas.width = Math.round(blockW * dpr);
-    navCanvas.height = Math.round(navH * dpr);
-    const ctx = navCanvas.getContext("2d");
+    const freshCanvas = document.createElement("canvas");
+    freshCanvas.width = Math.round(blockW * dpr);
+    freshCanvas.height = Math.round(navH * dpr);
+    const ctx = freshCanvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, blockW, navH);
 
@@ -419,7 +427,14 @@ function initGlassHero(renderer) {
     ctx.textAlign = "right";
     ctx.fillText("Get Kit \u2014 $5", blockW - padX, cy + 0.5);
 
-    navTex.needsUpdate = true;
+    const oldTex = navTex;
+    navCanvas = freshCanvas;
+    navTex = new THREE.CanvasTexture(freshCanvas);
+    navTex.colorSpace = THREE.SRGBColorSpace;
+    navTex.anisotropy = 4;
+    navPrintMat.map = navTex;
+    navPrintMat.needsUpdate = true;
+    oldTex.dispose();
   }
 
   function drawTrackedText(ctx, str, x, y, track) {
@@ -471,7 +486,7 @@ function initGlassHero(renderer) {
     const h1 = domPanel.querySelector(".glass-dom-h1");
     if (h1) {
       h1.style.left = `${padX}px`;
-      h1.style.top = `${eyebrowY + Math.max(24, 38 * Math.max(S, 0.52))}px`;
+      h1.style.top = `${eyebrowY + Math.max(24, 36 * Math.max(S, 0.56))}px`;
       h1.style.fontSize = `${hlSize}px`;
       h1.style.lineHeight = "0.97";
       h1.style.letterSpacing = "-0.045em";
@@ -480,14 +495,14 @@ function initGlassHero(renderer) {
     if (sub) {
       sub.style.left = `${padX}px`;
       sub.style.top = `${subY}px`;
-      sub.style.fontSize = `${subSize}px`;
-      sub.style.lineHeight = "1.5";
+      sub.style.fontSize = `${Math.max(12, Math.min(18, 17 * S))}px`;
+      sub.style.lineHeight = "1.48";
     }
     const acts = domPanel.querySelector(".glass-dom-actions");
     if (acts) {
       acts.style.left = `${padX}px`;
       acts.style.top = `${btnY}px`;
-      acts.style.gap = `${Math.max(18, 28 * S)}px`;
+      acts.style.gap = `${Math.max(18, 26 * S)}px`;
     }
     if (btnOpen) {
       btnOpen.style.width = `${pillW}px`;
@@ -714,6 +729,9 @@ function initGlassHero(renderer) {
   // ---------------------------------------------------------------------------
   const sliverGroup = new THREE.Group();
   const sliverMat = makeGlassMaterial(0.35, false);
+  sliverMat.envMapIntensity = 1.65;
+  sliverMat.clearcoat = 0.92;
+  sliverMat.color.setHex(0x22222a);
   const sliverMesh = new THREE.Mesh(new THREE.BufferGeometry(), sliverMat);
   sliverGroup.add(sliverMesh);
   scene.add(sliverGroup);
@@ -725,16 +743,17 @@ function initGlassHero(renderer) {
 
   function rebuildSliver() {
     const k = W / 1918;
+    const cx = 0.212, cy = 0.242;
     const raw = [
-      [0.147, 0.243],
+      [0.145, 0.243],
       [0.252, 0.169],
-      [0.287, 0.277],
-      [0.151, 0.258],
+      [0.285, 0.279],
+      [0.151, 0.260],
     ].map(([fx, fy]) => ({
-      x: (fx - 0.219) * W,
-      y: -(fy - 0.238) * H,
+      x: (fx - cx) * W,
+      y: -(fy - cy) * H,
     }));
-    const shape = makeRoundedShape(raw, 14 * k);
+    const shape = makeRoundedShape(raw, 16 * k);
     const oldG = sliverMesh.geometry;
     sliverMesh.geometry = new THREE.ExtrudeGeometry(shape, {
       depth: 11 * k,
@@ -744,7 +763,7 @@ function initGlassHero(renderer) {
       bevelSegments: 3,
       curveSegments: 10,
     });
-    sliverGroup.position.set((0.219 - 0.5) * W, (0.5 - 0.238) * H, 120 * k);
+    sliverGroup.position.set((cx - 0.5) * W, (0.5 - cy) * H, 140 * k);
     oldG.dispose();
   }
 
@@ -907,6 +926,7 @@ function initGlassHero(renderer) {
       }
       if (modeClock >= 0.90) mode = "shattered";
     } else if (mode === "assembling") {
+      if (modeClock >= 0.65) hero.classList.remove("is-shattered");
       if (modeClock >= 0.92) mode = "idle";
     }
 
@@ -986,6 +1006,17 @@ function initGlassHero(renderer) {
     sliverTipX += (tSTipX - sliverTipX) * (1 - Math.exp(-dt / 0.15));
     sliverGroup.rotation.set(0.08 + wobX + sliverTipX, -0.16 + wobY + sliverTipY, 0);
 
+    // Mathematically lock the "← Back" label straight onto the 3D sliver front centroid
+    if (backBtn && sliverGroup.visible) {
+      sliverGroup.updateMatrixWorld(true);
+      tmpCorner.set(0, 0, 11 * (W / 1918) + 2.5 * (W / 1918));
+      sliverGroup.localToWorld(tmpCorner);
+      tmpCorner.project(camera);
+      backBtn.style.left = `${(tmpCorner.x * 0.5 + 0.5) * W}px`;
+      backBtn.style.top = `${(-tmpCorner.y * 0.5 + 0.5) * H}px`;
+      backBtn.style.transform = `translate(-50%, -50%) scale(${sliverScale.toFixed(3)})`;
+    }
+
     // Update homography DOM overlays when idle
     if (mode === "idle" || (mode === "assembling" && modeClock > 0.62)) {
       rootGroup.updateMatrixWorld(true);
@@ -996,6 +1027,8 @@ function initGlassHero(renderer) {
       domPanel.style.transform = homographyMatrix3d(blockW, panelH, panelQuad);
       domNav.style.opacity = "1";
       domPanel.style.opacity = "1";
+      domNav.style.pointerEvents = "none";
+      domPanel.style.pointerEvents = "none";
     } else {
       domNav.style.opacity = "0";
       domPanel.style.opacity = "0";
