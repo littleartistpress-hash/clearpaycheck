@@ -9,6 +9,15 @@
   <link rel="canonical" href="https://littleartistpress-hash.github.io/clearpaycheck/" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="home-luxe.css" />
+  <link rel="stylesheet" href="glass-hero.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -129,53 +138,110 @@
   </header>
 
   <main id="top">
-    <!-- Editorial Luxury Hero -->
-    <section class="hero luxe-hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Paycheck Budget &amp; Debt System</p>
-          <h1>Assign every dollar <span class="hero-h1-accent">before payday</span>, without paying monthly for a budgeting app</h1>
-          <p class="hero-sub">
-            Run your numbers in the free paycheck and debt-free calculator below, then keep everything organized all year with a 6-tab Excel / Google Sheets workbook and 10-page printable binder.
-          </p>
-          <div class="hero-actions">
-            <a href="#calculator" class="btn btn-primary"><span class="btn-label">Use Free Calculator</span></a>
-            <a href="#whats-inside" class="btn btn-secondary"><span class="btn-label">Preview the $5 Kit</span></a>
-            <button type="button" class="liquid-heart-btn" data-liquid-heart aria-pressed="false">
-              <span class="heart-burst-layer" aria-hidden="true"></span>
-              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              <span class="heart-label">Save Kit</span>
-            </button>
-          </div>
-          <p class="micro-note">One-time download. Works in Microsoft Excel, free Google Sheets, and any PDF printer.</p>
+    <!-- Smoked-Glass WebGL Hero (ClearPaycheck / Little Artist Press) -->
+    <section class="glass-hero is-fallback" id="glassHero" aria-label="ClearPaycheck hero">
+      <canvas class="glass-hero-canvas" id="glassHeroCanvas" aria-hidden="true"></canvas>
 
-          <div class="trust-strip">
-            <div class="trust-stat spotlight-card"><strong>308 Formulas</strong><span>Zero manual math</span></div>
-            <div class="trust-stat spotlight-card"><strong>10 Pages</strong><span>US Letter PDF</span></div>
-            <div class="trust-stat spotlight-card"><strong>$0 / mo</strong><span>No app renewals</span></div>
-            <div class="trust-stat spotlight-card"><strong>100%</strong><span>Local privacy</span></div>
-          </div>
+      <!-- Homography-mapped transparent selectable & interactive DOM layer -->
+      <nav class="glass-dom-plane glass-dom-nav" id="glassDomNav" aria-label="Hero navigation">
+        <a href="#top" class="glass-dom-nav-brand">ClearPaycheck</a>
+        <div class="glass-dom-nav-links">
+          <a href="#calculator" class="glass-dom-link">Calculator</a>
+          <a href="#whats-inside" class="glass-dom-link">Inside Kit</a>
+          <a href="adhd/" class="glass-dom-link">ADHD $5</a>
+          <a href="https://littleartistpress.gumroad.com/l/budget-bundle" class="glass-dom-link">Bundle $9</a>
         </div>
+        <a href="#buy" class="glass-dom-signin">Get Kit — $5</a>
+      </nav>
 
-        <div class="hero-visual" data-reveal data-delay="90" data-velocity-tilt>
-          <div class="hero-stage spotlight-card">
-            <div class="hero-stage-ring" aria-hidden="true"></div>
-            <div class="preview-stack">
-              <img src="assets/binder-page-4.png" alt="ClearPaycheck printable paycheck-by-paycheck budget worksheet preview" class="preview-card preview-back" />
-              <img src="assets/binder-page-1.png" alt="ClearPaycheck budget and debt binder cover preview" class="preview-card preview-front" />
-            </div>
-            <div class="hero-telemetry" aria-label="Live paycheck telemetry">
-              <span class="hero-telemetry-dot"><i></i>Live Split</span>
-              <div class="hero-telemetry-pills">
-                <span id="heroTelNeeds">Needs $1,050</span>
-                <span id="heroTelWants">Wants $630</span>
-                <span id="heroTelSave">Save $420</span>
-              </div>
-            </div>
+      <div class="glass-dom-plane glass-dom-panel" id="glassDomPanel">
+        <p class="glass-dom-eyebrow">PAYCHECK &amp; DEBT SYSTEM &middot; $5 ONE-TIME</p>
+        <h1 class="glass-dom-h1">Clarity<br />in every dollar.</h1>
+        <p class="glass-dom-sub">Split every paycheck and see your debt-free date free in the browser.<br />Download the 6-tab sheet and 10-page binder once for $5.</p>
+        <div class="glass-dom-actions">
+          <a href="#calculator" class="glass-dom-btn-open" id="glassOpenBtn">Open calc</a>
+          <button type="button" class="glass-dom-btn-paper" id="glassPaperBtn">What&rsquo;s inside &rarr;</button>
+        </div>
+        <span class="glass-dom-foot-l">&copy; Little Artist Press</span>
+        <span class="glass-dom-foot-r">Excel &middot; Google Sheets &middot; PDF ($5 / $9 Bundle)</span>
+      </div>
+
+      <!-- Second view revealed when hero glass shatters -->
+      <div class="glass-terms-view" id="glassTermsView" aria-live="polite">
+        <div class="glass-terms-col">
+          <h2 class="glass-terms-title">One kit, in five tools.</h2>
+          <div class="glass-terms-list">
+            <p><strong>Paycheck Split</strong> &mdash; Assign up to four paychecks a month across bills, daily spending, savings, and debt before spending a dollar.</p>
+            <p><strong>Debt Snowball</strong> &mdash; Rank up to ten balances smallest-to-largest and compare minimum payments against extra monthly payoff amounts.</p>
+            <p><strong>Sinking Funds</strong> &mdash; Track car repairs, travel, and annual bills with six visual progress bars and a $1,000 milestone grid.</p>
+            <p><strong>Printable Binder</strong> &mdash; Ten US Letter pages for home printing or tablet annotation, matched directly to every spreadsheet tab.</p>
+            <p><strong>Interactive Calculator</strong> &mdash; Run your live numbers in the browser first at $0, then keep the Excel, Google Sheets, and PDF files forever for $5 (or $9 with the ADHD edition).</p>
+          </div>
+          <div class="glass-terms-actions">
+            <a href="#calculator" class="glass-terms-cta">Try live calculator &rarr;</a>
+            <a href="https://littleartistpress.gumroad.com/l/clearpaycheck" class="glass-terms-sublink" data-checkout-link>Download Kit ($5)</a>
           </div>
         </div>
       </div>
+
+      <!-- Label synced onto the 3D floating glass "← Back" sliver -->
+      <button type="button" class="glass-back-btn" id="glassBackBtn">&larr; Back</button>
+
+      <!-- Static styled HTML fallback (no WebGL / reduced motion) -->
+      <div class="glass-fallback" id="glassFallback">
+        <div class="gf-nav">
+          <a href="#top" class="gf-brand"><span class="gf-mark" aria-hidden="true"></span>ClearPaycheck</a>
+          <div class="gf-links">
+            <a href="#calculator">Calculator</a>
+            <a href="#whats-inside">Inside Kit</a>
+            <a href="adhd/">ADHD $5</a>
+            <a href="https://littleartistpress.gumroad.com/l/budget-bundle">Bundle $9</a>
+          </div>
+          <a href="#buy" class="gf-signin" style="color:#fff;font-weight:500;text-decoration:none;font-size:13px;">Get Kit &mdash; $5</a>
+        </div>
+        <div class="gf-panel">
+          <div>
+            <p class="gf-eyebrow">PAYCHECK &amp; DEBT SYSTEM &middot; $5 ONE-TIME</p>
+            <h1>Clarity<br />in every dollar.</h1>
+            <p class="gf-sub">Split every paycheck and see your debt-free date free in the browser. Download the 6-tab Excel / Google Sheets workbook and 10-page binder once for $5.</p>
+            <div class="gf-actions">
+              <a href="#calculator" class="gf-open">Open calc</a>
+              <button type="button" class="gf-paper" id="gfPaperBtn">What&rsquo;s inside &rarr;</button>
+            </div>
+          </div>
+          <div class="gf-previews">
+            <img src="assets/binder-page-4.png" alt="ClearPaycheck printable paycheck-by-paycheck budget worksheet preview" />
+            <img src="assets/binder-page-1.png" alt="ClearPaycheck budget and debt binder cover preview" />
+          </div>
+          <div class="gf-foot">
+            <span>&copy; Little Artist Press</span>
+            <span>Excel &middot; Google Sheets &middot; PDF ($5 / $9 Bundle)</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#calculator" class="glass-scroll-cue" aria-label="Scroll to interactive calculator">Scroll to calculator &darr;</a>
     </section>
+
+    <!-- Live Split Telemetry Strip -->
+    <div class="glass-telemetry-strip">
+      <div class="container glass-telemetry-inner">
+        <div class="glass-telemetry-stats">
+          <span><strong>308 Formulas</strong> zero manual math</span>
+          <span><strong>10 Pages</strong> US Letter PDF</span>
+          <span><strong>$0 / mo</strong> no subscriptions</span>
+          <span><strong>100%</strong> local privacy</span>
+        </div>
+        <div class="hero-telemetry" aria-label="Live paycheck telemetry">
+          <span class="hero-telemetry-dot"><i></i>Live Split</span>
+          <div class="hero-telemetry-pills">
+            <span id="heroTelNeeds">Needs $1,050</span>
+            <span id="heroTelWants">Wants $630</span>
+            <span id="heroTelSave">Save $420</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Craft Marquee -->
     <div class="luxe-marquee" aria-hidden="true">
@@ -534,5 +600,31 @@
   <script src="home-luxe.js"></script>
   <script src="app.js"></script>
   <script src="analytics.js"></script>
+  <script>
+    (() => {
+      const hero = document.getElementById("glassHero");
+      const tv = document.getElementById("glassTermsView");
+      const bb = document.getElementById("glassBackBtn");
+      const fp = document.getElementById("gfPaperBtn");
+      const sync = () => hero && document.body.classList.toggle("is-past-hero", window.scrollY > hero.offsetHeight * 0.68);
+      window.addEventListener("scroll", sync, { passive: true });
+      sync();
+      if (fp && tv && bb && hero) {
+        fp.addEventListener("click", () => {
+          hero.classList.add("is-shattered");
+          tv.classList.add("is-visible");
+          bb.classList.add("is-visible");
+          window.LittleArtistAnalytics?.track("hero_shatter_opened", { mode: "fallback" });
+        });
+        bb.addEventListener("click", () => {
+          if (!hero.classList.contains("is-fallback")) return;
+          tv.classList.remove("is-visible");
+          bb.classList.remove("is-visible");
+          setTimeout(() => hero.classList.remove("is-shattered"), 240);
+        });
+      }
+    })();
+  </script>
+  <script type="module" src="glass-hero.js"></script>
 </body>
 </html>
